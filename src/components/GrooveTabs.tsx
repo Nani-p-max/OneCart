@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export interface GrooveTabOption<T extends string> {
   value: T;
@@ -19,11 +19,13 @@ export function GrooveTabs<T extends string>({
   onChange: (next: T) => void;
   layoutId?: string;
 }) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div
       role="tablist"
       aria-label="Filter items by status"
-      className="press-groove inline-flex flex-wrap items-center gap-1 p-1"
+      className="press-groove inline-flex flex-wrap items-center gap-1 rounded-full p-1"
     >
       {options.map((opt) => {
         const active = opt.value === value;
@@ -34,7 +36,7 @@ export function GrooveTabs<T extends string>({
             type="button"
             aria-selected={active}
             onClick={() => onChange(opt.value)}
-            className="relative z-10 inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--radius-stock)] px-3 py-1.5 text-sm font-medium transition-colors duration-150"
+            className="relative z-10 inline-flex min-h-[36px] items-center gap-2 rounded-full px-3.5 py-1 text-sm font-medium transition-[color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
             style={{
               color: active ? "var(--color-print)" : "var(--color-muted)",
             }}
@@ -42,8 +44,12 @@ export function GrooveTabs<T extends string>({
             {active && (
               <motion.span
                 layoutId={layoutId}
-                transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                className="cotton-stock absolute inset-0 -z-10 rounded-[var(--radius-stock)]"
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0 }
+                    : { type: "spring", stiffness: 460, damping: 34, mass: 0.85 }
+                }
+                className="cotton-stock absolute inset-0 -z-10 rounded-full"
               />
             )}
             <span>{opt.label}</span>

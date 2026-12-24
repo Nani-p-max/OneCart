@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ClipboardPaste, Loader2, Plus, RotateCw, X } from "lucide-react";
 import {
   useCallback,
@@ -41,6 +41,7 @@ export function QuickAddBar({
     resolvedFor: "",
   });
 
+  const shouldReduceMotion = useReducedMotion();
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const inFlightRef = useRef<{
@@ -299,6 +300,7 @@ export function QuickAddBar({
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
           <input
+            id="quick-add-url"
             ref={inputRef}
             type="text"
             value={input}
@@ -310,14 +312,15 @@ export function QuickAddBar({
             placeholder="Paste a product link from any store"
             aria-label="Product link"
             suppressHydrationWarning
-            className="input-stock w-full px-3.5 pr-24 text-sm"
+            style={{ borderRadius: "var(--radius-pill)" }}
+            className="input-stock w-full rounded-full pl-4 pr-24 text-sm shadow-[var(--shadow-card)] transition-colors duration-150"
           />
           <button
             type="button"
             onClick={() => void handleClipboardButton()}
             disabled={isSaving}
             suppressHydrationWarning
-            className="absolute right-1.5 top-1/2 inline-flex min-h-[32px] -translate-y-1/2 items-center gap-1 rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-2.5 text-xs font-medium text-[var(--color-ink-2)] transition-colors duration-150 hover:bg-[var(--color-paper-3)]"
+            className="absolute right-1.5 top-1/2 inline-flex min-h-[32px] -translate-y-1/2 items-center gap-1 rounded-full border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-3 text-xs font-medium text-[var(--color-ink-2)] transition-colors duration-150 hover:bg-[var(--color-paper-3)]"
           >
             <ClipboardPaste size={13} strokeWidth={1.5} />
             <span>Paste</span>
@@ -328,7 +331,7 @@ export function QuickAddBar({
           type="submit"
           disabled={isSaving}
           suppressHydrationWarning
-          className="btn-ink inline-flex items-center justify-center gap-1.5 px-5 text-sm disabled:opacity-60"
+          className="btn-pill-ink inline-flex shrink-0 items-center justify-center gap-1.5 px-6 text-sm disabled:opacity-60"
         >
           {isSaving ? (
             <>
@@ -345,16 +348,33 @@ export function QuickAddBar({
       </div>
 
       {/* Live Auto-Resolve Preview Card */}
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {(preview.status === "resolving" ||
           (preview.status === "ready" && preview.resolved) ||
           showErrorPreview) && (
           <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="cotton-stock rounded-[var(--radius-card)] p-3.5"
+            key={preview.status}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: 10, scale: 0.985 }
+            }
+            animate={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0, scale: 1 }
+            }
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: -6, scale: 0.985 }
+            }
+            transition={
+              shouldReduceMotion
+                ? { duration: 0.12 }
+                : { type: "spring", stiffness: 320, damping: 28, mass: 0.85 }
+            }
+            className="card-3d-slab rounded-[var(--radius-card)] p-3.5"
           >
             {preview.status === "resolving" && (
               <div className="flex items-center gap-2.5 text-xs text-[var(--color-muted)]">

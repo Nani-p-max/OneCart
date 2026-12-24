@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "project": {
+    "name": "onecart",
+    "productType": null,
+    "stack": [
+      "nextjs",
+      "react",
+      "tailwind-v4"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/app/globals.css"
+    ],
+    "components": [],
+    "assets": [],
+    "instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "--color-paper": {
+        "value": "oklch(97% 0.006 55)",
+        "source": "src/app/globals.css"
+      },
+      "--color-paper-2": {
+        "value": "oklch(94.5% 0.007 55)",
+        "source": "src/app/globals.css"
+      },
+      "--color-paper-3": {
+        "value": "oklch(91.5% 0.009 55)",
+        "source": "src/app/globals.css"
+      },
+      "--color-ink": {
+        "value": "oklch(21% 0.012 38)",
+        "source": "src/app/globals.css"
+      },
+      "--color-ink-2": {
+        "value": "oklch(29% 0.013 40)",
+        "source": "src/app/globals.css"
+      },
+      "--color-muted": {
+        "value": "oklch(47% 0.013 45)",
+        "source": "src/app/globals.css"
+      },
+      "--color-rule": {
+        "value": "oklch(87% 0.009 55)",
+        "source": "src/app/globals.css"
+      },
+      "--color-rule-2": {
+        "value": "oklch(81% 0.011 55)",
+        "source": "src/app/globals.css"
+      },
+      "--color-accent": {
+        "value": "oklch(74% 0.125 30)",
+        "source": "src/app/globals.css"
+      },
+      "--color-accent-ink": {
+        "value": "oklch(21% 0.012 38)",
+        "source": "src/app/globals.css"
+      },
+      "--color-accent-2": {
+        "value": "oklch(54% 0.165 29)",
+        "source": "src/app/globals.css"
+      },
+      "--color-focus": {
+        "value": "oklch(54% 0.17 30)",
+        "source": "src/app/globals.css"
+      },
+      "--color-cotton": {
+        "value": "oklch(98.8% 0.0045 80)",
+        "source": "src/app/globals.css"
+      },
+      "--color-desk": {
+        "value": "oklch(94.3% 0.008 64)",
+        "source": "src/app/globals.css"
+      },
+      "--color-print": {
+        "value": "oklch(23% 0.012 38)",
+        "source": "src/app/globals.css"
+      },
+      "--color-board": {
+        "value": "oklch(22% 0.011 40)",
+        "source": "src/app/globals.css"
+      },
+      "--color-board-type": {
+        "value": "oklch(96.5% 0.006 70)",
+        "source": "src/app/globals.css"
+      },
+      "--color-paid": {
+        "value": "oklch(55.5% 0.15 33)",
+        "source": "src/app/globals.css"
+      },
+      "--color-ok": {
+        "value": "oklch(52% 0.13 150)",
+        "source": "src/app/globals.css"
+      },
+      "--color-ok-soft": {
+        "value": "oklch(94% 0.03 150)",
+        "source": "src/app/globals.css"
+      },
+      "--color-warn": {
+        "value": "oklch(54% 0.165 29)",
+        "source": "src/app/globals.css"
+      }
+    },
+    "typography": {
+      "--font-display": {
+        "value": "\"General Sans\", ui-sans-serif, system-ui, -apple-system, sans-serif",
+        "source": "src/app/globals.css"
+      },
+      "--font-body": {
+        "value": "var(--font-display)",
+        "source": "src/app/globals.css"
+      },
+      "--font-outlier": {
+        "value": "var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace",
+        "source": "src/app/globals.css"
+      },
+      "--tracking-display": {
+        "value": "-0.03em",
+        "source": "src/app/globals.css"
+      }
+    },
+    "spacing": {},
+    "radius": {
+      "--radius-card": {
+        "value": "8px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-input": {
+        "value": "6px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-pill": {
+        "value": "999px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-stock": {
+        "value": "8px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-groove": {
+        "value": "12px",
+        "source": "src/app/globals.css"
+      }
+    },
+    "shadows": {
+      "--shadow-card": {
+        "value": "0 1px 2px oklch(20% 0.01 35 / 0.05)",
+        "source": "src/app/globals.css"
+      }
+    },
+    "motion": {
+      "--ease-out-quint": {
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "source": "src/app/globals.css"
+      }
+    },
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light",
+      "source": "src/app/globals.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/app/globals.css"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-24T12:03:13.202Z"
+}

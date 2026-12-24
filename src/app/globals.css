@@ -1,5 +1,5 @@
-/* Hallmark · Coral · modern-minimal · onecart-pwa · phase-1 */
-/* critique: warm felt desk and cotton stationery with pointer-reactive 3D cards; coral ink reserved for settled bought stamp and focus */
+/* Hallmark · Coral · modern-minimal · onecart-pwa · 3d-motion */
+/* critique: airy sunlit daylight hero with free-floating 3D cotton cards, pastel product stages, and oversized editorial footer */
 @import "tailwindcss";
 
 :root {
@@ -24,6 +24,21 @@
   --color-ok: oklch(52% 0.13 150);
   --color-ok-soft: oklch(94% 0.03 150);
   --color-warn: oklch(54% 0.165 29);
+  --color-scrim: oklch(15% 0.01 40 / 0.36);
+  --color-accent-soft: oklch(93% 0.035 30);
+  --color-hairline: oklch(78% 0.011 55 / 0.55);
+  --color-hairline-strong: oklch(62% 0.014 48 / 0.55);
+  --color-hero-top: oklch(95.5% 0.018 228);
+  --color-hero-mid: oklch(97.5% 0.011 215);
+  --color-hero-bottom: oklch(98.6% 0.005 70);
+  --color-hero-cloud: oklch(100% 0 0 / 0.72);
+  --color-cta-top: oklch(98.5% 0.006 75);
+  --color-cta-bottom: oklch(93.8% 0.022 52);
+  --color-tint-sky: oklch(94.5% 0.024 230);
+  --color-tint-apricot: oklch(95% 0.032 68);
+  --color-tint-coral: oklch(94.5% 0.034 25);
+  --color-tint-sage: oklch(94.5% 0.024 148);
+  --shadow-pill-nav: 0 8px 28px -12px oklch(var(--shade) / 0.2), 0 0 0 1px oklch(var(--shade) / 0.08);
 
   --shade: 32% 0.03 50;
   --lit: 100% 0.005 80;
@@ -55,6 +70,9 @@
     inset 1px 1.5px 2px oklch(var(--shade) / 0.16),
     inset -1px -1px 0 oklch(var(--lit) / 0.9),
     0 0 0 0.5px oklch(var(--shade) / 0.2);
+  --edge-card-thick: inset 0 1px 0 oklch(var(--lit) / 0.95), inset 0 -2px 0 oklch(var(--shade) / 0.11), 0 0 0 0.5px oklch(var(--shade) / 0.24), 0 2px 0 oklch(var(--shade) / 0.14);
+  --cast-stage-float: 0 28px 46px -22px oklch(var(--shade) / 0.34), 0 10px 20px -12px oklch(var(--shade) / 0.22);
+  --cast-floor-shadow: radial-gradient(ellipse at center, oklch(var(--shade) / 0.26) 0%, oklch(var(--shade) / 0.08) 48%, transparent 72%);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-short: 160ms;
@@ -98,6 +116,93 @@ body {
     var(--tex-cotton);
   color: var(--color-print);
   box-shadow: var(--edge-stock), var(--cast-stock);
+}
+
+.stage-3d-shell {
+  background-color: var(--color-desk);
+  background-image:
+    radial-gradient(100% 120% at 15% 10%, var(--color-cotton), transparent 64%),
+    var(--tex-desk);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-groove);
+}
+
+.card-3d-slab {
+  background-color: var(--color-cotton);
+  background-image:
+    linear-gradient(105deg, var(--color-cotton), transparent 48%),
+    var(--tex-cotton);
+  color: var(--color-print);
+  box-shadow: var(--edge-card-thick), var(--cast-stage-float);
+}
+
+.hero-atmosphere {
+  background-color: var(--color-hero-bottom);
+  background-image:
+    radial-gradient(60% 45% at 18% 12%, var(--color-hero-cloud), transparent 70%),
+    radial-gradient(50% 40% at 82% 24%, var(--color-hero-cloud), transparent 72%),
+    linear-gradient(
+      180deg,
+      var(--color-hero-top) 0%,
+      var(--color-hero-mid) 38%,
+      var(--color-hero-bottom) 78%,
+      var(--color-paper) 100%
+    );
+}
+
+.cta-atmosphere {
+  background-color: var(--color-cta-top);
+  background-image: linear-gradient(180deg, var(--color-cta-top) 0%, var(--color-cta-bottom) 100%);
+}
+
+.nav-pill-float {
+  background-color: var(--color-cotton);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-pill-nav);
+}
+
+.btn-pill-ink {
+  min-height: 42px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-board);
+  color: var(--color-board-type);
+  box-shadow: var(--cast-stock);
+  font-weight: 500;
+  transition:
+    transform var(--dur-short) var(--ease-out-quint),
+    box-shadow var(--dur-short) var(--ease-out-quint),
+    opacity var(--dur-short) var(--ease-out-quint);
+}
+
+.btn-pill-ink:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--cast-stock-lift);
+}
+
+.btn-pill-ink:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn-pill-soft {
+  min-height: 42px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cotton);
+  color: var(--color-print);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  font-weight: 500;
+  transition:
+    transform var(--dur-short) var(--ease-out-quint),
+    box-shadow var(--dur-short) var(--ease-out-quint),
+    background-color var(--dur-short) var(--ease-out-quint);
+}
+
+.btn-pill-soft:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--edge-stock), var(--cast-stock-lift);
+}
+
+.btn-pill-soft:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
 }
 
 .press-groove {
