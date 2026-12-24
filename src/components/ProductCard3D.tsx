@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import { ArrowUpRight, SlidersHorizontal } from "lucide-react";
+import { Button, LinkButton, Pill } from "@/components/ui";
 import type { MouseEvent } from "react";
 import { formatPrice, formatRelativeAge } from "@/lib/format";
 import type { CartItem, ItemCategory } from "@/lib/types";
@@ -148,22 +148,10 @@ export function ProductCard3D({
             </h3>
 
             {(item.size || item.color || item.brand) && (
-              <div className="mt-2 flex flex-wrap gap-1 text-xs text-[var(--color-muted)]">
-                {item.brand && (
-                  <span className="rounded-[4px] bg-[var(--color-paper-2)] px-2 py-1">
-                    {item.brand}
-                  </span>
-                )}
-                {item.size && (
-                  <span className="rounded-[4px] bg-[var(--color-paper-2)] px-2 py-1">
-                    Size {item.size}
-                  </span>
-                )}
-                {item.color && (
-                  <span className="rounded-[4px] bg-[var(--color-paper-2)] px-2 py-1">
-                    {item.color}
-                  </span>
-                )}
+              <div className="mt-2 flex flex-wrap gap-1">
+                {item.brand && <Pill variant="muted" size="sm">{item.brand}</Pill>}
+                {item.size && <Pill variant="muted" size="sm">Size {item.size}</Pill>}
+                {item.color && <Pill variant="muted" size="sm">{item.color}</Pill>}
               </div>
             )}
           </div>
@@ -174,25 +162,27 @@ export function ProductCard3D({
             </span>
 
             <div className="flex items-center gap-2">
-              <button
+              <Button
                 type="button"
+                variant="letterpress"
+                size="sm"
+                leftIcon="sliders"
                 onClick={() => onInspect(item)}
                 aria-label={`Edit details for ${item.title}`}
-                className="btn-letterpress inline-flex min-h-[36px] items-center justify-center px-3 text-xs"
-              >
-                <SlidersHorizontal size={14} strokeWidth={1.5} />
-              </button>
+                className="min-h-[36px] px-3 text-xs"
+              />
 
               {safeHref && (
-                <a
+                <LinkButton
                   href={safeHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ink inline-flex min-h-[36px] items-center gap-1 px-3 text-xs"
+                  external
+                  variant="ink"
+                  size="sm"
+                  rightIcon="arrow-up-right"
+                  className="min-h-[36px] px-3 text-xs"
                 >
-                  <span>Open</span>
-                  <ArrowUpRight size={14} strokeWidth={1.5} />
-                </a>
+                  Open
+                </LinkButton>
               )}
             </div>
           </div>

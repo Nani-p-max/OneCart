@@ -1,5 +1,6 @@
 "use client";
 
+import { Pill } from "@/components/ui";
 import type { StoreId } from "@/lib/types";
 
 const STORE_DOT_COLOR: Record<StoreId, string> = {
@@ -23,16 +24,12 @@ export function StoreBadge({
   storeName: string;
 }) {
   return (
-    <span
-      className="inline-flex items-center gap-1.5 rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-paper)] px-2 py-0.5 text-xs font-medium text-[var(--color-ink-2)]"
-      style={{ letterSpacing: "0" }}
+    <Pill
+      variant="outline"
+      size="sm"
+      dotColor={STORE_DOT_COLOR[storeId] ?? "var(--color-muted)"}
     >
-      <span
-        aria-hidden="true"
-        className="h-1.5 w-1.5 rounded-full"
-        style={{ backgroundColor: STORE_DOT_COLOR[storeId] ?? "var(--color-muted)" }}
-      />
-      <span>{storeName}</span>
-    </span>
+      {storeName}
+    </Pill>
   );
 }

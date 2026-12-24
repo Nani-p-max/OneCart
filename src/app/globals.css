@@ -1,5 +1,5 @@
-/* Hallmark · Coral · modern-minimal · onecart-pwa · 3d-motion */
-/* critique: airy sunlit daylight hero with free-floating 3D cotton cards, pastel product stages, and oversized editorial footer */
+/* Hallmark · Coral · modern-minimal · onecart-pwa · 3d-landing */
+/* critique: airy sunlit daylight 3D WebGL landing and tactile coral cart workbench with unified UI primitives */
 @import "tailwindcss";
 
 :root {
@@ -38,7 +38,11 @@
   --color-tint-apricot: oklch(95% 0.032 68);
   --color-tint-coral: oklch(94.5% 0.034 25);
   --color-tint-sage: oklch(94.5% 0.024 148);
+  --color-coral-btn: oklch(56% 0.165 29);
   --shadow-pill-nav: 0 8px 28px -12px oklch(var(--shade) / 0.2), 0 0 0 1px oklch(var(--shade) / 0.08);
+  --shadow-3d-deep: 0 32px 64px -24px oklch(var(--shade) / 0.36), 0 12px 24px -14px oklch(var(--shade) / 0.22);
+  --shadow-3d-elevated: 0 20px 40px -16px oklch(var(--shade) / 0.28), 0 0 0 1px oklch(var(--shade) / 0.08);
+  --glass-frost: oklch(99% 0.004 80 / 0.78);
 
   --shade: 32% 0.03 50;
   --lit: 100% 0.005 80;
@@ -203,6 +207,32 @@ body {
 
 .btn-pill-soft:active:not(:disabled) {
   transform: translateY(1px) scale(0.985);
+}
+
+.btn-pill-coral {
+  min-height: 42px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-coral-btn);
+  color: var(--color-board-type);
+  box-shadow: var(--cast-stock);
+  font-weight: 500;
+  transition:
+    transform var(--dur-short) var(--ease-out-quint),
+    box-shadow var(--dur-short) var(--ease-out-quint),
+    opacity var(--dur-short) var(--ease-out-quint);
+}
+
+.btn-pill-coral:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--cast-stock-lift);
+}
+
+.btn-pill-coral:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.depth-frame-3d {
+  box-shadow: var(--edge-card-thick), var(--shadow-3d-deep);
 }
 
 .press-groove {

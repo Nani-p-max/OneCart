@@ -1,11 +1,16 @@
 "use client";
 
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ProductThumbnail } from "@/components/ProductThumbnail";
 import { StoreBadge } from "@/components/StoreBadge";
+import {
+  Button,
+  Icon,
+  LinkButton,
+  Surface,
+  TextInput,
+} from "@/components/ui";
 import { addOrCheckDuplicate, updateCartItem } from "@/lib/db";
 import { formatPrice } from "@/lib/format";
 import type { CartItem, ResolvedProduct } from "@/lib/types";
@@ -129,12 +134,12 @@ function ShareTargetContent() {
 
   return (
     <main className="desk-stage flex min-h-screen items-center justify-center px-4 py-8">
-      <div className="cotton-stock w-full max-w-md rounded-[var(--radius-card)] p-6">
+      <Surface variant="slab" rounded="card" className="w-full max-w-md p-6">
         {status === "resolving" && (
           <div className="flex flex-col items-center gap-3 py-8 text-center">
-            <Loader2
-              size={24}
-              strokeWidth={1.5}
+            <Icon
+              name="loader"
+              size="lg"
               className="animate-spin text-[var(--color-muted)]"
             />
             <p className="text-sm font-medium text-[var(--color-print)]">
@@ -152,13 +157,15 @@ function ShareTargetContent() {
               Could not save link
             </h1>
             <p className="text-sm text-[var(--color-muted)]">{errorMsg}</p>
-            <Link
-              href="/"
-              className="btn-ink inline-flex items-center gap-1.5 px-4 text-sm"
+            <LinkButton
+              href="/cart"
+              variant="ink"
+              size="md"
+              pill
+              leftIcon="arrow-left"
             >
-              <ArrowLeft size={15} strokeWidth={1.5} />
-              <span>Back to OneCart</span>
-            </Link>
+              Back to OneCart
+            </LinkButton>
           </div>
         )}
 
@@ -166,7 +173,7 @@ function ShareTargetContent() {
           <div className="space-y-5">
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-ok)]">
-                <CheckCircle2 size={17} strokeWidth={1.5} />
+                <Icon name="check-circle" size="sm" />
                 <span>
                   {isDuplicate ? "Already in OneCart" : "Saved to OneCart"}
                 </span>
@@ -203,65 +210,54 @@ function ShareTargetContent() {
                 {QUICK_SIZES.map((sz) => {
                   const active = savedItem.size === sz;
                   return (
-                    <button
+                    <Button
                       key={sz}
                       type="button"
+                      variant={active ? "ink" : "soft"}
+                      size="sm"
+                      pill
                       onClick={() => void handleSizeTap(sz)}
-                      className="rounded-[4px] border px-2.5 py-1 text-xs font-medium transition-colors duration-150"
-                      style={{
-                        borderColor: active
-                          ? "var(--color-board)"
-                          : "var(--color-rule-2)",
-                        backgroundColor: active
-                          ? "var(--color-board)"
-                          : "var(--color-cotton)",
-                        color: active
-                          ? "var(--color-board-type)"
-                          : "var(--color-ink-2)",
-                      }}
+                      className="min-h-[30px] px-3 text-xs"
                     >
                       {sz}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
             </div>
 
-            <label className="block text-xs font-medium text-[var(--color-muted)]">
-              Quick note
-              <input
+            <label className="block space-y-1 text-xs font-medium text-[var(--color-muted)]">
+              <span>Quick note</span>
+              <TextInput
                 type="text"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 onBlur={() => void handleNoteBlur()}
                 placeholder="Color, occasion, or coupon note"
-                className="input-stock mt-1 w-full px-3 text-sm"
               />
             </label>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               {safeHref && (
-                <a
+                <LinkButton
                   href={safeHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-letterpress inline-flex items-center gap-1.5 px-3.5 text-sm"
+                  external
+                  variant="letterpress"
+                  size="md"
+                  pill
+                  rightIcon="arrow-up-right"
                 >
-                  <span>Open in {savedItem.storeName}</span>
-                  <ArrowUpRight size={15} strokeWidth={1.5} />
-                </a>
+                  Open in {savedItem.storeName}
+                </LinkButton>
               )}
 
-              <Link
-                href="/"
-                className="btn-ink inline-flex items-center gap-1.5 px-5 text-sm"
-              >
-                <span>View in OneCart</span>
-              </Link>
+              <LinkButton href="/cart" variant="ink" size="md" pill>
+                View in OneCart
+              </LinkButton>
             </div>
           </div>
         )}
-      </div>
+      </Surface>
     </main>
   );
 }
@@ -271,9 +267,13 @@ export default function SharePage() {
     <Suspense
       fallback={
         <main className="desk-stage flex min-h-screen items-center justify-center px-4">
-          <div className="cotton-stock rounded-[var(--radius-card)] p-6 text-sm text-[var(--color-muted)]">
+          <Surface
+            variant="slab"
+            rounded="card"
+            className="p-6 text-sm text-[var(--color-muted)]"
+          >
             Loading shared item
-          </div>
+          </Surface>
         </main>
       }
     >

@@ -2,7 +2,7 @@
   "name": "OneCart",
   "short_name": "OneCart",
   "description": "Save items from any shopping app into one searchable cart",
-  "start_url": "/",
+  "start_url": "/cart",
   "display": "standalone",
   "background_color": "#f5f2ed",
   "theme_color": "#f5f2ed",

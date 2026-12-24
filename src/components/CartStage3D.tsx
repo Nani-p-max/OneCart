@@ -10,7 +10,7 @@ import {
   useTransform,
   type PanInfo,
 } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui";
 import {
   useCallback,
   useEffect,
@@ -548,34 +548,41 @@ export function CartStage3D({
             className="mx-1 h-4 w-px bg-[var(--color-rule)]"
           />
 
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
+            pill
+            leftIcon="chevron-left"
             onClick={handlePrev}
             disabled={cardCount <= 1}
             aria-label="Previous card"
-            className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full text-[var(--color-ink-2)] transition-colors duration-150 hover:bg-[var(--color-paper-2)] disabled:opacity-40"
-          >
-            <ChevronLeft size={15} strokeWidth={1.6} />
-          </button>
-          <button
+            className="h-[30px] min-h-0 w-[30px] p-0 text-[var(--color-ink-2)]"
+          />
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
+            pill
+            leftIcon="chevron-right"
             onClick={handleNext}
             disabled={cardCount <= 1}
             aria-label="Next card"
-            className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full text-[var(--color-ink-2)] transition-colors duration-150 hover:bg-[var(--color-paper-2)] disabled:opacity-40"
-          >
-            <ChevronRight size={15} strokeWidth={1.6} />
-          </button>
+            className="h-[30px] min-h-0 w-[30px] p-0 text-[var(--color-ink-2)]"
+          />
         </div>
 
         {isShowcase && (
-          <button
+          <Button
             type="button"
+            variant="soft"
+            size="sm"
+            pill
             onClick={onLoadSample}
-            className="btn-pill-soft inline-flex min-h-[38px] items-center px-4 text-xs"
+            className="min-h-[38px] text-xs"
           >
             Load sample cart
-          </button>
+          </Button>
         )}
       </div>
     </div>

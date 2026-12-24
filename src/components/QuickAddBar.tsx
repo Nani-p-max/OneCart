@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ClipboardPaste, Loader2, Plus, RotateCw, X } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -10,6 +9,7 @@ import {
   type ClipboardEvent,
   type FormEvent,
 } from "react";
+import { Button, Icon, Surface, TextInput } from "@/components/ui";
 import { addOrCheckDuplicate } from "@/lib/db";
 import { formatPrice } from "@/lib/format";
 import type { CartItem, ResolvedProduct } from "@/lib/types";
@@ -298,11 +298,12 @@ export function QuickAddBar({
   return (
     <form onSubmit={(e) => void handleSubmit(e)} className="w-full space-y-2.5">
       <div className="flex flex-col gap-2 sm:flex-row">
-        <div className="relative flex-1">
-          <input
+        <div className="flex-1">
+          <TextInput
             id="quick-add-url"
             ref={inputRef}
             type="text"
+            pill
             value={input}
             onPaste={handlePasteEvent}
             onChange={(e) => {
@@ -311,40 +312,35 @@ export function QuickAddBar({
             }}
             placeholder="Paste a product link from any store"
             aria-label="Product link"
-            suppressHydrationWarning
-            style={{ borderRadius: "var(--radius-pill)" }}
-            className="input-stock w-full rounded-full pl-4 pr-24 text-sm shadow-[var(--shadow-card)] transition-colors duration-150"
+            trailingSlot={
+              <Button
+                type="button"
+                variant="soft"
+                size="sm"
+                pill
+                leftIcon="clipboard"
+                disabled={isSaving}
+                onClick={() => void handleClipboardButton()}
+                className="min-h-[32px] px-3 text-xs"
+              >
+                Paste
+              </Button>
+            }
           />
-          <button
-            type="button"
-            onClick={() => void handleClipboardButton()}
-            disabled={isSaving}
-            suppressHydrationWarning
-            className="absolute right-1.5 top-1/2 inline-flex min-h-[32px] -translate-y-1/2 items-center gap-1 rounded-full border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-3 text-xs font-medium text-[var(--color-ink-2)] transition-colors duration-150 hover:bg-[var(--color-paper-3)]"
-          >
-            <ClipboardPaste size={13} strokeWidth={1.5} />
-            <span>Paste</span>
-          </button>
         </div>
 
-        <button
+        <Button
           type="submit"
+          variant="ink"
+          size="md"
+          pill
+          loading={isSaving}
+          leftIcon="plus"
           disabled={isSaving}
-          suppressHydrationWarning
-          className="btn-pill-ink inline-flex shrink-0 items-center justify-center gap-1.5 px-6 text-sm disabled:opacity-60"
+          className="shrink-0 px-6"
         >
-          {isSaving ? (
-            <>
-              <Loader2 size={16} strokeWidth={1.5} className="animate-spin" />
-              <span>Saving</span>
-            </>
-          ) : (
-            <>
-              <Plus size={16} strokeWidth={1.5} />
-              <span>Save item</span>
-            </>
-          )}
-        </button>
+          {isSaving ? "Saving" : "Save item"}
+        </Button>
       </div>
 
       {/* Live Auto-Resolve Preview Card */}
@@ -374,105 +370,114 @@ export function QuickAddBar({
                 ? { duration: 0.12 }
                 : { type: "spring", stiffness: 320, damping: 28, mass: 0.85 }
             }
-            className="card-3d-slab rounded-[var(--radius-card)] p-3.5"
           >
-            {preview.status === "resolving" && (
-              <div className="flex items-center gap-2.5 text-xs text-[var(--color-muted)]">
-                <Loader2
-                  size={15}
-                  strokeWidth={1.5}
-                  className="animate-spin text-[var(--color-ink-2)]"
-                />
-                <span>Loading product image and details</span>
-              </div>
-            )}
-
-            {preview.status === "ready" && preview.resolved && (
-              <div className="space-y-3">
-                <div className="flex items-start gap-3">
-                  <ProductThumbnail
-                    imageUrl={preview.resolved.imageUrl}
-                    title={preview.resolved.title}
-                    storeName={preview.resolved.storeName}
-                    category={preview.resolved.category}
-                    className="h-16 w-16 shrink-0"
+            <Surface variant="slab" rounded="card" className="p-3.5">
+              {preview.status === "resolving" && (
+                <div className="flex items-center gap-2.5 text-xs text-[var(--color-muted)]">
+                  <Icon
+                    name="loader"
+                    size="sm"
+                    className="animate-spin text-[var(--color-ink-2)]"
                   />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <StoreBadge
-                        storeId={preview.resolved.storeId}
-                        storeName={preview.resolved.storeName}
-                      />
-                      <button
-                        type="button"
-                        onClick={clearPreview}
-                        aria-label="Clear preview"
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-[4px] text-[var(--color-muted)] hover:bg-[var(--color-paper-2)] hover:text-[var(--color-ink)]"
-                      >
-                        <X size={14} strokeWidth={1.5} />
-                      </button>
-                    </div>
-                    <p className="mt-1 line-clamp-2 text-sm font-medium leading-snug text-[var(--color-print)]">
-                      {preview.resolved.title}
-                    </p>
-                    <p className="fig-mono mt-1 text-sm font-medium text-[var(--color-print)]">
-                      {formatPrice(
-                        preview.resolved.priceAmount,
-                        preview.resolved.currency
-                      )}
-                    </p>
-                    {(preview.resolved.fallbackUsed ||
-                      !preview.resolved.imageUrl) && (
-                      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-xs text-[var(--color-muted)]">
-                          {preview.resolved.fallbackUsed
-                            ? "Store limited preview. You can edit details after saving."
-                            : "No preview image found."}
-                        </p>
-                        <button
+                  <span>Loading product image and details</span>
+                </div>
+              )}
+
+              {preview.status === "ready" && preview.resolved && (
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3">
+                    <ProductThumbnail
+                      imageUrl={preview.resolved.imageUrl}
+                      title={preview.resolved.title}
+                      storeName={preview.resolved.storeName}
+                      category={preview.resolved.category}
+                      className="h-16 w-16 shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <StoreBadge
+                          storeId={preview.resolved.storeId}
+                          storeName={preview.resolved.storeName}
+                        />
+                        <Button
                           type="button"
-                          onClick={() =>
-                            void resolvePreview(input.trim(), { force: true })
-                          }
-                          className="inline-flex min-h-[28px] items-center gap-1 rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-2.5 text-xs font-medium text-[var(--color-ink-2)] transition-colors duration-150 hover:bg-[var(--color-paper-3)]"
-                        >
-                          <RotateCw size={12} strokeWidth={1.5} />
-                          <span>Retry</span>
-                        </button>
+                          variant="ghost"
+                          size="icon"
+                          onClick={clearPreview}
+                          aria-label="Clear preview"
+                          leftIcon="x"
+                          className="min-h-[28px] h-7 w-7 text-[var(--color-muted)]"
+                        />
                       </div>
-                    )}
+                      <p className="mt-1 line-clamp-2 text-sm font-medium leading-snug text-[var(--color-print)]">
+                        {preview.resolved.title}
+                      </p>
+                      <p className="fig-mono mt-1 text-sm font-medium text-[var(--color-print)]">
+                        {formatPrice(
+                          preview.resolved.priceAmount,
+                          preview.resolved.currency
+                        )}
+                      </p>
+                      {(preview.resolved.fallbackUsed ||
+                        !preview.resolved.imageUrl) && (
+                        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                          <p className="text-xs text-[var(--color-muted)]">
+                            {preview.resolved.fallbackUsed
+                              ? "Store limited preview. You can edit details after saving."
+                              : "No preview image found."}
+                          </p>
+                          <Button
+                            type="button"
+                            variant="soft"
+                            size="sm"
+                            pill
+                            leftIcon="rotate-cw"
+                            onClick={() =>
+                              void resolvePreview(input.trim(), { force: true })
+                            }
+                            className="min-h-[28px] px-2.5 text-xs"
+                          >
+                            Retry
+                          </Button>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {showErrorPreview && (
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-xs text-[var(--color-muted)]">
-                  Could not load preview details for this link.
-                </p>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      void resolvePreview(input.trim(), { force: true })
-                    }
-                    className="inline-flex min-h-[28px] items-center gap-1 rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-2.5 text-xs font-medium text-[var(--color-ink-2)] transition-colors duration-150 hover:bg-[var(--color-paper-3)]"
-                  >
-                    <RotateCw size={12} strokeWidth={1.5} />
-                    <span>Retry</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={clearPreview}
-                    aria-label="Clear preview"
-                    className="inline-flex h-6 w-6 items-center justify-center rounded-[4px] text-[var(--color-muted)] hover:bg-[var(--color-paper-2)] hover:text-[var(--color-ink)]"
-                  >
-                    <X size={14} strokeWidth={1.5} />
-                  </button>
+              {showErrorPreview && (
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs text-[var(--color-muted)]">
+                    Could not load preview details for this link.
+                  </p>
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      type="button"
+                      variant="soft"
+                      size="sm"
+                      pill
+                      leftIcon="rotate-cw"
+                      onClick={() =>
+                        void resolvePreview(input.trim(), { force: true })
+                      }
+                      className="min-h-[28px] px-2.5 text-xs"
+                    >
+                      Retry
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={clearPreview}
+                      aria-label="Clear preview"
+                      leftIcon="x"
+                      className="min-h-[28px] h-7 w-7 text-[var(--color-muted)]"
+                    />
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </Surface>
           </motion.div>
         )}
       </AnimatePresence>
@@ -481,6 +486,7 @@ export function QuickAddBar({
         <button
           type="button"
           onClick={() => setShowSizes((s) => !s)}
+          suppressHydrationWarning
           className="text-xs font-medium text-[var(--color-muted)] underline decoration-[var(--color-rule-2)] underline-offset-4 hover:text-[var(--color-ink)]"
         >
           {showSizes
@@ -495,25 +501,17 @@ export function QuickAddBar({
             {QUICK_SIZES.map((sz) => {
               const active = selectedSize === sz;
               return (
-                <button
+                <Button
                   key={sz}
                   type="button"
+                  variant={active ? "ink" : "soft"}
+                  size="sm"
+                  pill
                   onClick={() => setSelectedSize(active ? "" : sz)}
-                  className="rounded-[4px] border px-2 py-0.5 text-xs font-medium transition-colors duration-150"
-                  style={{
-                    borderColor: active
-                      ? "var(--color-board)"
-                      : "var(--color-rule-2)",
-                    backgroundColor: active
-                      ? "var(--color-board)"
-                      : "var(--color-cotton)",
-                    color: active
-                      ? "var(--color-board-type)"
-                      : "var(--color-ink-2)",
-                  }}
+                  className="min-h-[26px] px-2.5 text-xs"
                 >
                   {sz}
-                </button>
+                </Button>
               );
             })}
           </div>

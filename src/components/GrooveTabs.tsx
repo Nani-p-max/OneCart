@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { Surface } from "@/components/ui";
 
 export interface GrooveTabOption<T extends string> {
   value: T;
@@ -22,10 +23,12 @@ export function GrooveTabs<T extends string>({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div
+    <Surface
+      variant="groove"
+      rounded="pill"
       role="tablist"
       aria-label="Filter items by status"
-      className="press-groove inline-flex flex-wrap items-center gap-1 rounded-full p-1"
+      className="inline-flex flex-wrap items-center gap-1 p-1"
     >
       {options.map((opt) => {
         const active = opt.value === value;
@@ -61,6 +64,6 @@ export function GrooveTabs<T extends string>({
           </button>
         );
       })}
-    </div>
+    </Surface>
   );
 }
