@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
+import { OneCartMark } from "@/components/OneCartLogo";
 import { ProductThumbnail } from "@/components/ProductThumbnail";
 import { StoreBadge } from "@/components/StoreBadge";
 import { addOrCheckDuplicate, updateCartItem } from "@/lib/db";
@@ -130,6 +131,12 @@ function ShareTargetContent() {
   return (
     <main className="desk-stage flex min-h-screen items-center justify-center px-4 py-8">
       <div className="cotton-stock w-full max-w-md rounded-[var(--radius-card)] p-6">
+        <div className="mb-4 flex items-center gap-2 border-b border-[var(--color-rule)] pb-3">
+          <OneCartMark className="h-5 w-5 shrink-0 text-[var(--color-ink)]" />
+          <span className="text-sm font-semibold tracking-tight text-[var(--color-ink)]">
+            OneCart
+          </span>
+        </div>
         {status === "resolving" && (
           <div className="flex flex-col items-center gap-3 py-8 text-center">
             <Loader2
