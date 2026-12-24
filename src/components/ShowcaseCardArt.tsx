@@ -2,7 +2,7 @@
 
 import type { JSX } from "react";
 
-export type ShowcaseVariant = "shirt" | "lamp" | "sneaker" | "overshirt";
+export type ShowcaseVariant = "shirt" | "lamp" | "sneaker" | "overshirt" | "tote";
 
 export interface ShowcaseCardArtProps {
   variant: ShowcaseVariant;
@@ -14,6 +14,7 @@ const BACKDROP_TINT: Record<ShowcaseVariant, string> = {
   lamp: "var(--color-tint-apricot)",
   sneaker: "var(--color-tint-coral)",
   overshirt: "var(--color-tint-sage)",
+  tote: "var(--color-tint-sage)",
 };
 
 const SUNBURST_ANGLES = Array.from({ length: 16 }, (_, i) => (i * Math.PI) / 8);
@@ -71,6 +72,7 @@ export function ShowcaseCardArt({
         {variant === "lamp" && <TaskLampArt />}
         {variant === "sneaker" && <SneakerArt />}
         {variant === "overshirt" && <OvershirtArt />}
+        {variant === "tote" && <ToteArt />}
       </svg>
     </div>
   );
@@ -375,6 +377,89 @@ function OvershirtArt(): JSX.Element {
       <circle cx="120" cy="76" r="1.75" fill="var(--color-ink-2)" />
       <circle cx="120" cy="100" r="1.75" fill="var(--color-ink-2)" />
       <circle cx="120" cy="122" r="1.75" fill="var(--color-ink-2)" />
+    </g>
+  );
+}
+
+function ToteArt(): JSX.Element {
+  return (
+    <g>
+      {/* Twin arched shoulder straps */}
+      <path
+        d="M88 64 C88 30 152 30 152 64"
+        fill="none"
+        stroke="var(--color-ink)"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M96 64 C96 38 144 38 144 64"
+        fill="none"
+        stroke="var(--color-ink-2)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      {/* Structured canvas body */}
+      <path
+        d="M66 64 H174 L166 134 C166 138 162 140 158 140 H82 C78 140 74 138 74 134 Z"
+        fill="var(--color-cotton)"
+        stroke="var(--color-ink)"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      />
+      {/* Top collar trim */}
+      <path
+        d="M66 64 H174 L173 74 H67 Z"
+        fill="var(--color-paper-2)"
+        stroke="var(--color-ink)"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      />
+      {/* Reinforced bottom boot */}
+      <path
+        d="M72 118 H168 L166 134 C166 138 162 140 158 140 H82 C78 140 74 138 74 134 Z"
+        fill="var(--color-tint-sage)"
+        stroke="var(--color-ink-2)"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      />
+      {/* Vertical harness straps */}
+      <line
+        x1="92"
+        y1="64"
+        x2="92"
+        y2="138"
+        stroke="var(--color-hairline-strong)"
+        strokeWidth="1.2"
+      />
+      <line
+        x1="148"
+        y1="64"
+        x2="148"
+        y2="138"
+        stroke="var(--color-hairline-strong)"
+        strokeWidth="1.2"
+      />
+      {/* Front slip pocket */}
+      <rect
+        x="98"
+        y="84"
+        width="44"
+        height="34"
+        rx="2"
+        fill="var(--color-paper)"
+        stroke="var(--color-ink-2)"
+        strokeWidth="1.1"
+      />
+      {/* Coral atelier tag */}
+      <rect
+        x="112"
+        y="79"
+        width="16"
+        height="6"
+        rx="1.5"
+        fill="var(--color-accent-2)"
+      />
     </g>
   );
 }

@@ -39,19 +39,23 @@ export function CinemaOverlay({
       {/* Act 1: Hero */}
       <section
         aria-label="Opening"
-        className="mx-auto flex h-screen max-w-6xl flex-col justify-end px-5 pb-12 pt-24 sm:px-8 sm:pb-16"
+        className="relative flex h-screen flex-col justify-end pb-12 pt-28 sm:pb-16 sm:pt-32"
       >
-        <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[var(--color-cinema-void)] via-[var(--color-cinema-void)]/70 to-transparent"
+        />
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-8 px-5 sm:flex-row sm:items-end sm:px-8">
           <motion.div
             style={
               prefersReducedMotion
                 ? undefined
                 : { opacity: act1Opacity, y: act1Y }
             }
-            className="max-w-xl rounded-3xl bg-[radial-gradient(ellipse_at_center,var(--color-cinema-glass)_0%,transparent_72%)] p-4 sm:p-6"
+            className="max-w-xl"
           >
             <h1 className="display-head text-4xl leading-[1.04] text-[var(--color-cinema-ink)] sm:text-5xl lg:text-6xl">
-              Good taste deserves better than forty open tabs.
+              Good taste deserves better than forty open tabs
             </h1>
             <div className="pointer-events-auto mt-7">
               <LinkButton
@@ -79,7 +83,7 @@ export function CinemaOverlay({
       {/* Act 2: Twilight Reflection */}
       <section
         aria-label="Memory"
-        className="mx-auto flex h-screen max-w-6xl items-center px-5 sm:px-8"
+        className="mx-auto flex h-screen max-w-6xl items-center px-5 pb-16 pt-28 sm:px-8 sm:pt-32"
       >
         <motion.div
           style={
@@ -90,10 +94,10 @@ export function CinemaOverlay({
           className="max-w-lg"
         >
           <h2 className="display-head text-3xl leading-[1.08] text-[var(--color-cinema-ink)] sm:text-4xl lg:text-5xl">
-            You spot it once. You remember it all week.
+            You spot it once. You remember it all week
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--color-cinema-muted)] sm:text-lg">
-            Never let a great find slip back into the noise.
+            Never let a great find slip back into the noise
           </p>
         </motion.div>
       </section>
@@ -101,7 +105,7 @@ export function CinemaOverlay({
       {/* Act 3: Stepping Stones */}
       <section
         aria-label="Focus"
-        className="mx-auto flex h-screen max-w-6xl items-center justify-end px-5 sm:px-8"
+        className="mx-auto flex h-screen max-w-6xl items-end justify-end px-5 pb-28 pt-28 sm:px-8 sm:pb-36 sm:pt-32"
       >
         <motion.div
           style={
@@ -112,10 +116,10 @@ export function CinemaOverlay({
           className="max-w-lg text-left sm:text-right"
         >
           <h2 className="display-head text-3xl leading-[1.08] text-[var(--color-cinema-ink)] sm:text-4xl lg:text-5xl">
-            Every store wants your attention.
+            Every store wants your attention
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--color-cinema-muted)] sm:text-lg">
-            You only need one place to decide.
+            You only need one place to decide
           </p>
         </motion.div>
       </section>
@@ -124,7 +128,7 @@ export function CinemaOverlay({
       <section
         id="act-boxes"
         aria-label="Keepsake boxes"
-        className="pointer-events-auto relative mx-auto flex min-h-screen max-w-6xl items-center px-5 py-24 sm:px-8 sm:py-32"
+        className="pointer-events-auto relative mx-auto flex min-h-screen max-w-6xl items-center px-5 pb-28 pt-32 sm:px-8 sm:pb-36 sm:pt-40"
       >
         <LandingBoxGallery />
       </section>
@@ -132,7 +136,7 @@ export function CinemaOverlay({
       {/* Act 5: Golden Hour Open-Box Crown */}
       <section
         aria-label="Perspective"
-        className="mx-auto flex h-screen max-w-6xl flex-col justify-between px-5 py-24 sm:px-8 sm:py-28"
+        className="mx-auto flex h-screen max-w-6xl flex-col justify-between px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32"
       >
         <motion.div
           style={
@@ -143,10 +147,10 @@ export function CinemaOverlay({
           className="max-w-lg"
         >
           <h2 className="display-head text-3xl leading-[1.08] text-[var(--color-cinema-ink)] sm:text-4xl lg:text-5xl">
-            Sleep on it. Compare it. Buy it when you are ready.
+            Sleep on it. Compare it. Buy it when you are ready
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--color-cinema-muted)] sm:text-lg">
-            Your taste, on your timeline.
+            Your taste, on your timeline
           </p>
         </motion.div>
 
@@ -160,27 +164,33 @@ export function CinemaOverlay({
       {/* Act 6: Finale & Floating Dark Footer */}
       <section
         aria-label="Finale"
-        className="mx-auto flex min-h-screen max-w-6xl flex-col justify-end gap-16 px-5 pb-12 pt-28 sm:px-8 sm:pb-16"
+        className="relative flex min-h-screen flex-col justify-end pb-12 pt-28 sm:pb-16 sm:pt-32"
       >
-        <div className="mx-auto flex max-w-2xl flex-col items-center rounded-3xl bg-[radial-gradient(ellipse_at_center,var(--color-cinema-glass)_0%,transparent_72%)] p-4 text-center sm:p-6">
-          <h2 className="display-head text-3xl leading-[1.06] text-[var(--color-cinema-ink)] sm:text-5xl">
-            Stop hunting for what you already found.
-          </h2>
-          <div className="pointer-events-auto mt-7">
-            <LinkButton
-              href="/cart"
-              variant="cinema"
-              size="lg"
-              pill
-              rightIcon="arrow-up-right"
-            >
-              Open your cart
-            </LinkButton>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[var(--color-cinema-void)] via-[var(--color-cinema-void)]/80 to-transparent"
+        />
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-16 px-5 sm:px-8">
+          <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+            <h2 className="display-head text-3xl leading-[1.06] text-[var(--color-cinema-ink)] sm:text-5xl">
+              Stop hunting for what you already found
+            </h2>
+            <div className="pointer-events-auto mt-7">
+              <LinkButton
+                href="/cart"
+                variant="cinema"
+                size="lg"
+                pill
+                rightIcon="arrow-up-right"
+              >
+                Open your cart
+              </LinkButton>
+            </div>
           </div>
-        </div>
 
-        <div className="pointer-events-auto w-full">
-          <CinemaFooter onOpenShareHelp={onOpenShareHelp} />
+          <div className="pointer-events-auto w-full">
+            <CinemaFooter onOpenShareHelp={onOpenShareHelp} />
+          </div>
         </div>
       </section>
     </div>

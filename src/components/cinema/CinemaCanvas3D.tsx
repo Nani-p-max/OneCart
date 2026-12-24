@@ -40,7 +40,7 @@ function computeLidOpen(t: number): number {
   if (t < 0.87) {
     return 0.95;
   }
-  const closeAlpha = THREE.MathUtils.smoothstep(t, 0.87, 0.96);
+  const closeAlpha = THREE.MathUtils.smoothstep(t, 0.87, 0.95);
   return THREE.MathUtils.lerp(0.95, 0.0, closeAlpha);
 }
 
@@ -78,10 +78,14 @@ export function CinemaCanvas3D({
     }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight, false);
+    renderer.setSize(
+      container.clientWidth || window.innerWidth,
+      container.clientHeight || window.innerHeight,
+      false,
+    );
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -220,8 +224,8 @@ export function CinemaCanvas3D({
     const camUp = new THREE.Vector3();
     const camForward = new THREE.Vector3();
     const boxAct1Local = new THREE.Vector3(
-      0.45 - PIVOT_ORIGIN.x,
-      0.22 - PIVOT_ORIGIN.y,
+      0.68 - PIVOT_ORIGIN.x,
+      0.24 - PIVOT_ORIGIN.y,
       0.0 - PIVOT_ORIGIN.z,
     );
     const boxAct5Local = new THREE.Vector3(0, 0, 0);
@@ -235,19 +239,29 @@ export function CinemaCanvas3D({
       lightingRig.update(t, elapsed);
       worldEnv.update?.(elapsed, t);
 
-      // Update CollectorBox position, scale, and lid openness
-      const boxTravel = THREE.MathUtils.smoothstep(t, 0.3, 0.6);
-      collectorBox.group.position.lerpVectors(
-        boxAct1Local,
-        boxAct5Local,
-        boxTravel,
-      );
+      // Act 4 calm studio mist window (0.54 - 0.72): hide 3D props cleanly so Act 4 boxes have zero clutter
+      const act4Calm =
+        THREE.MathUtils.smoothstep(t, 0.51, 0.57) *
+        (1 - THREE.MathUtils.smoothstep(t, 0.69, 0.75));
+
+      // Keep CollectorBox on Act 1 pedestal until camera is past z=0, then snap cleanly off-camera at t=0.34
+      // so it NEVER crosses the Act 2/3 camera corridor!
+      const inAct1Stage = t < 0.34;
+      if (inAct1Stage) {
+        collectorBox.group.position.copy(boxAct1Local);
+      } else {
+        collectorBox.group.position.copy(boxAct5Local);
+      }
+
+      collectorBox.group.visible = act4Calm < 0.85;
       const finaleScale = THREE.MathUtils.lerp(
         1.0,
-        1.14,
+        1.08,
         THREE.MathUtils.smoothstep(t, 0.88, 0.98),
       );
-      collectorBox.group.scale.setScalar(finaleScale);
+      collectorBox.group.scale.setScalar(
+        Math.max(0.001, finaleScale * (1 - act4Calm)),
+      );
       collectorBox.group.rotation.y =
         THREE.MathUtils.lerp(0.28, 0.0, THREE.MathUtils.smoothstep(t, 0.85, 0.95)) +
         (reducedMotionRef.current ? 0 : Math.sin(elapsed * 0.4) * 0.02);
@@ -256,9 +270,9 @@ export function CinemaCanvas3D({
       collectorBox.update?.(elapsed, t);
 
       // Update 6 sculpted items: corridor showcase in Acts 2-3 -> orbiting crown in Act 5
-      const crownBlend = THREE.MathUtils.smoothstep(t, 0.56, 0.74);
+      const crownBlend = THREE.MathUtils.smoothstep(t, 0.66, 0.76);
       const finaleHide = THREE.MathUtils.smoothstep(t, 0.86, 0.94);
-      const crownRadius = 2.32;
+      const crownRadius = 2.25;
       const orbitSpeed = reducedMotionRef.current ? 0 : elapsed * 0.28;
 
       for (let i = 0; i < placements.length; i++) {
@@ -277,9 +291,10 @@ export function CinemaCanvas3D({
           THREE.MathUtils.lerp(tempLocalPos.z, crownZ, crownBlend),
         );
 
-        const targetScale = baseScale * (1 - finaleHide * 0.99);
+        const visibilityScale = (1 - finaleHide * 0.99) * (1 - act4Calm);
+        const targetScale = baseScale * visibilityScale;
         asset.group.scale.setScalar(Math.max(0.001, targetScale));
-        asset.group.visible = finaleHide < 0.98;
+        asset.group.visible = finaleHide < 0.98 && act4Calm < 0.85;
         asset.update?.(elapsed, t);
       }
 
@@ -299,7 +314,7 @@ export function CinemaCanvas3D({
       stagePivot.rotation.x = currentDragPitch;
 
       // Sample camera spline + subtle pointer parallax
-      cameraRig.sample(t, camPos, camLook);
+      cameraRig.sample(t, camPos, camLook, camera.aspect);
 
       if (!reducedMotionRef.current) {
         smoothPointerX = THREE.MathUtils.lerp(smoothPointerX, pointerX, 0.06);
@@ -309,7 +324,7 @@ export function CinemaCanvas3D({
         camRight.crossVectors(camForward, camera.up).normalize();
         camUp.crossVectors(camRight, camForward).normalize();
 
-        const parallaxScale = 0.22 * (1 - THREE.MathUtils.smoothstep(t, 0.9, 1.0));
+        const parallaxScale = 0.2 * (1 - THREE.MathUtils.smoothstep(t, 0.88, 1.0));
         camPos.addScaledVector(camRight, smoothPointerX * parallaxScale);
         camPos.addScaledVector(camUp, -smoothPointerY * parallaxScale * 0.65);
       }

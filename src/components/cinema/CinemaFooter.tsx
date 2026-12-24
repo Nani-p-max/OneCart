@@ -20,7 +20,7 @@ export function CinemaFooter({
               className="[&>span]:text-[var(--color-cinema-ink)]"
             />
             <p className="mt-2 text-sm text-[var(--color-cinema-muted)]">
-              Every store. One quiet place.
+              Every store. One quiet place
             </p>
           </div>
 
@@ -48,7 +48,7 @@ export function CinemaFooter({
 
         <div className="mt-7 border-t border-[var(--color-cinema-line)] pt-5">
           <p className="text-xs text-[var(--color-cinema-muted)]">
-            Stored locally in your browser.
+            Stored locally in your browser
           </p>
         </div>
       </div>

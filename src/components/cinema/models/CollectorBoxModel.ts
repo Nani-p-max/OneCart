@@ -77,8 +77,8 @@ function createProceduralTextures(): BoxTextures {
   const bCtx = bumpCanvas.getContext("2d");
 
   if (ctx && bCtx) {
-    // Warm cotton-kraft base
-    ctx.fillStyle = "#f2eadf";
+    // Warm stone-kraft cardboard base (rich matte tone, prevents studio light blowout)
+    ctx.fillStyle = "#e0d2c0";
     ctx.fillRect(0, 0, size, size);
 
     bCtx.fillStyle = "#808080";
@@ -87,10 +87,10 @@ function createProceduralTextures(): BoxTextures {
     // Subtle fluted paper grain (vertical micro-ribs)
     for (let x = 0; x < size; x += 6) {
       const wave = Math.sin((x / size) * Math.PI * 128) * 0.5 + 0.5;
-      ctx.fillStyle = `rgba(182, 162, 140, ${0.025 + wave * 0.02})`;
+      ctx.fillStyle = `rgba(148, 126, 102, ${0.04 + wave * 0.03})`;
       ctx.fillRect(x, 0, 2, size);
 
-      const bumpVal = Math.round(122 + wave * 14);
+      const bumpVal = Math.round(118 + wave * 18);
       bCtx.fillStyle = `rgb(${bumpVal}, ${bumpVal}, ${bumpVal})`;
       bCtx.fillRect(x, 0, 3, size);
     }
@@ -109,16 +109,16 @@ function createProceduralTextures(): BoxTextures {
       const angle = rand() * Math.PI * 2;
       const warm = rand() > 0.35;
       ctx.strokeStyle = warm
-        ? `rgba(166, 144, 122, ${0.04 + rand() * 0.08})`
-        : `rgba(255, 252, 246, ${0.08 + rand() * 0.12})`;
+        ? `rgba(136, 112, 88, ${0.06 + rand() * 0.1})`
+        : `rgba(248, 240, 228, ${0.07 + rand() * 0.11})`;
       ctx.lineWidth = 0.7 + rand() * 0.8;
       ctx.beginPath();
       ctx.moveTo(x, y);
       ctx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
       ctx.stroke();
 
-      const bVal = warm ? 114 : 142;
-      bCtx.strokeStyle = `rgba(${bVal}, ${bVal}, ${bVal}, 0.28)`;
+      const bVal = warm ? 110 : 146;
+      bCtx.strokeStyle = `rgba(${bVal}, ${bVal}, ${bVal}, 0.32)`;
       bCtx.lineWidth = 1;
       bCtx.beginPath();
       bCtx.moveTo(x, y);
@@ -133,8 +133,8 @@ function createProceduralTextures(): BoxTextures {
       const r = 0.5 + rand() * 1.3;
       ctx.fillStyle =
         rand() > 0.2
-          ? `rgba(138, 114, 92, ${0.05 + rand() * 0.08})`
-          : `rgba(196, 112, 82, ${0.04 + rand() * 0.05})`;
+          ? `rgba(116, 92, 68, ${0.08 + rand() * 0.1})`
+          : `rgba(182, 98, 68, ${0.06 + rand() * 0.06})`;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
@@ -300,8 +300,8 @@ function createBowLoopGeometry(
     bevelEnabled: true,
     bevelThickness: 0.006,
     bevelSize: 0.005,
-    bevelSegments: 2,
-    curveSegments: 20,
+    bevelSegments: 4,
+    curveSegments: 48,
   });
   geo.translate(0, 0, -ribbonWidth / 2);
   return geo;
@@ -342,22 +342,22 @@ export function createCollectorBox(): CollectorBoxAsset {
   // Materials
   const kraftOuterMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0xf4ece1,
+      color: 0xe3d6c4,
       map: tex.kraftAlbedo,
       bumpMap: tex.kraftBump,
-      bumpScale: 0.008,
-      roughness: 0.78,
+      bumpScale: 0.011,
+      roughness: 0.82,
       metalness: 0.02,
     })
   );
 
   const kraftInnerMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0xe6dac9,
+      color: 0xc8b6a0,
       map: tex.kraftAlbedo,
       bumpMap: tex.kraftBump,
-      bumpScale: 0.006,
-      roughness: 0.82,
+      bumpScale: 0.009,
+      roughness: 0.86,
       metalness: 0.02,
     })
   );
@@ -763,7 +763,7 @@ export function createCollectorBox(): CollectorBoxAsset {
   bowGroup.add(loopLeft);
 
   // Central bow knot
-  const knotGeo = trackGeo(new THREE.CylinderGeometry(0.068, 0.072, 0.16, 16));
+  const knotGeo = trackGeo(new THREE.CylinderGeometry(0.068, 0.072, 0.16, 32));
   knotGeo.rotateX(Math.PI / 2);
   const knotMesh = new THREE.Mesh(knotGeo, ribbonMat);
   knotMesh.position.set(0, 0.042, 0);
@@ -788,7 +788,7 @@ export function createCollectorBox(): CollectorBoxAsset {
   bowGroup.add(tail2);
 
   // Atelier crest seal on the bow knot
-  const topSealGeo = trackGeo(new THREE.CylinderGeometry(0.062, 0.062, 0.016, 24));
+  const topSealGeo = trackGeo(new THREE.CylinderGeometry(0.062, 0.062, 0.016, 36));
   const topSeal = new THREE.Mesh(topSealGeo, sealMat);
   topSeal.position.set(0, 0.098, 0);
   topSeal.rotation.y = -Math.PI * 0.12;

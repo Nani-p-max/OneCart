@@ -26,45 +26,6 @@ function createTurnedBrassTexture(): THREE.CanvasTexture {
   return texture;
 }
 
-function createAtelierLabelTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 512;
-  const ctx = canvas.getContext("2d");
-
-  if (ctx) {
-    ctx.fillStyle = "#f5efe6";
-    ctx.fillRect(0, 0, 512, 512);
-
-    // Subtle cotton paper border
-    ctx.strokeStyle = "#d9cfc2";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(22, 22, 468, 468);
-
-    // Coral hairline accent
-    ctx.fillStyle = "#d96b4e";
-    ctx.fillRect(186, 142, 140, 5);
-
-    ctx.fillStyle = "#1f1d1b";
-    ctx.textAlign = "center";
-    ctx.font = "600 44px Georgia, serif";
-    ctx.fillText("ONECART", 256, 238);
-
-    ctx.fillStyle = "#6c645c";
-    ctx.font = "500 22px Georgia, serif";
-    ctx.fillText("ATELIER FLACON", 256, 294);
-
-    ctx.fillStyle = "#8a7f74";
-    ctx.font = "400 18px monospace";
-    ctx.fillText("50 ML  EAU DE PARFUM", 256, 376);
-  }
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
-  return texture;
-}
-
 function createFacetedFlaconShape(halfW: number, halfD: number, chamfer: number): THREE.Shape {
   const shape = new THREE.Shape();
   shape.moveTo(-halfW + chamfer, -halfD);
@@ -104,7 +65,6 @@ export function createFragranceModel(): SculptedAsset {
   };
 
   const brassTex = trackTex(createTurnedBrassTexture());
-  const labelTex = trackTex(createAtelierLabelTexture());
 
   const glassMat = trackMat(
     new THREE.MeshPhysicalMaterial({
@@ -144,14 +104,6 @@ export function createFragranceModel(): SculptedAsset {
       roughnessMap: brassTex,
       bumpMap: brassTex,
       bumpScale: 0.003,
-    })
-  );
-
-  const labelMat = trackMat(
-    new THREE.MeshStandardMaterial({
-      map: labelTex,
-      roughness: 0.82,
-      metalness: 0.02,
     })
   );
 
@@ -272,12 +224,6 @@ export function createFragranceModel(): SculptedAsset {
   capMesh.castShadow = true;
   capMesh.receiveShadow = true;
   rig.add(capMesh);
-
-  // 5. Front cotton-paper atelier plaque
-  const labelGeo = trackGeo(new THREE.BoxGeometry(0.36, 0.42, 0.008));
-  const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-  labelMesh.position.set(0, -0.07, 0.231);
-  rig.add(labelMesh);
 
   return {
     group,

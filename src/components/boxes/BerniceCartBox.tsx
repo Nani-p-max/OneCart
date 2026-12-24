@@ -51,11 +51,9 @@ export function BerniceCartBox({
   onInspect: (item: CartItem) => void;
 }): JSX.Element {
   const shouldReduceMotion = useReducedMotion();
-  const [isHovered, setIsHovered] = useState(false);
-  const [isFocusedWithin, setIsFocusedWithin] = useState(false);
-  const [isPinnedOpen, setIsPinnedOpen] = useState(false);
+  const [isClosed, setIsClosed] = useState(false);
 
-  const isOpen = isPinnedOpen || isHovered || isFocusedWithin;
+  const isOpen = !isClosed;
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -71,12 +69,7 @@ export function BerniceCartBox({
     rawX.set((0.5 - py) * 6);
   };
 
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-  };
-
   const handleMouseLeave = () => {
-    setIsHovered(false);
     rawX.set(0);
     rawY.set(0);
   };
@@ -108,14 +101,7 @@ export function BerniceCartBox({
     >
       <motion.div
         onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        onFocus={() => setIsFocusedWithin(true)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            setIsFocusedWithin(false);
-          }
-        }}
         style={
           shouldReduceMotion
             ? undefined
@@ -125,15 +111,14 @@ export function BerniceCartBox({
                 transformStyle: "preserve-3d",
               }
         }
-        className="bernice-box-shell relative flex h-full min-h-[348px] flex-col justify-between rounded-[var(--radius-card)] p-3"
+        className="bernice-box-shell relative flex h-full min-h-[360px] flex-col justify-between rounded-[var(--radius-card)] p-3"
       >
         {/* Recessed pastel tissue-lined carton interior */}
         <div
           className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-[var(--radius-input)] p-3"
           style={{
             backgroundColor: tissueTint,
-            boxShadow:
-              "inset 0 2px 10px oklch(var(--shade) / 0.14), inset 0 0 0 1px var(--color-rule)",
+            boxShadow: "var(--shadow-box-inset)",
             transformStyle: shouldReduceMotion ? undefined : "preserve-3d",
           }}
         >
@@ -153,15 +138,15 @@ export function BerniceCartBox({
             </g>
           </svg>
 
-          {/* Lifted interior contents: thumbnail, price slip, metadata, and actions */}
+          {/* Lifted interior contents: thumbnail, title, price slip, metadata, and actions */}
           <motion.div
             animate={
               shouldReduceMotion
                 ? { opacity: 1 }
                 : {
-                    z: isOpen ? 28 : 4,
+                    z: isOpen ? 24 : 4,
                     y: isOpen ? -2 : 0,
-                    scale: isOpen ? 1.015 : 1,
+                    scale: isOpen ? 1.01 : 1,
                   }
             }
             transition={shouldReduceMotion ? { duration: 0 } : LID_SPRING}
@@ -206,36 +191,42 @@ export function BerniceCartBox({
               </div>
             )}
 
-            {/* Cotton price slip + Edit & Open actions */}
-            <div className="flex items-center justify-between gap-2 rounded-[var(--radius-input)] bg-[var(--color-cotton)] px-2.5 py-2 shadow-[var(--edge-stock),var(--cast-stock)]">
-              <span className="fig-mono text-sm font-medium text-[var(--color-print)]">
-                {formatPrice(item.priceAmount, item.currency)}
-              </span>
+            {/* Cotton slip with scannable title, price, Edit & Open actions */}
+            <div className="flex flex-col gap-2 rounded-[var(--radius-input)] bg-[var(--color-cotton)] px-3 py-2.5 shadow-[var(--edge-stock),var(--cast-stock)]">
+              <h3 className="line-clamp-1 text-sm font-medium text-[var(--color-print)]">
+                {item.title}
+              </h3>
 
-              <div className="flex items-center gap-1.5">
-                <Button
-                  type="button"
-                  variant="letterpress"
-                  size="icon"
-                  leftIcon="sliders"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onInspect(item);
-                  }}
-                  aria-label={`Edit details for ${item.title}`}
-                />
-                {safeHref && (
-                  <LinkButton
-                    href={safeHref}
-                    external
-                    variant="ink"
-                    size="sm"
-                    rightIcon="arrow-up-right"
-                    onClick={(event) => event.stopPropagation()}
-                  >
-                    Open
-                  </LinkButton>
-                )}
+              <div className="flex items-center justify-between gap-2">
+                <span className="fig-mono text-sm font-medium text-[var(--color-print)]">
+                  {formatPrice(item.priceAmount, item.currency)}
+                </span>
+
+                <div className="flex items-center gap-1.5">
+                  <Button
+                    type="button"
+                    variant="letterpress"
+                    size="icon"
+                    leftIcon="sliders"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onInspect(item);
+                    }}
+                    aria-label={`Edit details for ${item.title}`}
+                  />
+                  {safeHref && (
+                    <LinkButton
+                      href={safeHref}
+                      external
+                      variant="ink"
+                      size="sm"
+                      rightIcon="arrow-up-right"
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      Open
+                    </LinkButton>
+                  )}
+                </div>
               </div>
             </div>
           </motion.div>
@@ -246,17 +237,17 @@ export function BerniceCartBox({
           animate={
             shouldReduceMotion
               ? {
-                  opacity: isOpen ? 0.08 : 1,
+                  opacity: isOpen ? 0 : 1,
                   y: isOpen ? -10 : 0,
                 }
               : {
-                  rotateX: isOpen ? -36 : 0,
-                  y: isOpen ? -14 : 0,
-                  opacity: isOpen ? 0.14 : 1,
+                  rotateX: isOpen ? -85 : 0,
+                  y: isOpen ? -18 : 0,
+                  opacity: isOpen ? 0 : 1,
                 }
           }
           transition={shouldReduceMotion ? { duration: 0 } : LID_SPRING}
-          onClick={() => setIsPinnedOpen((prev) => !prev)}
+          onClick={() => setIsClosed(false)}
           style={{
             transformOrigin: "50% 0%",
             transformStyle: shouldReduceMotion ? undefined : "preserve-3d",
@@ -265,7 +256,7 @@ export function BerniceCartBox({
             boxShadow: "var(--edge-stock), var(--cast-stock)",
             pointerEvents: isOpen ? "none" : "auto",
           }}
-          className="absolute inset-x-3 top-3 bottom-7 z-10 flex cursor-pointer flex-col justify-between rounded-[var(--radius-input)] p-3.5"
+          className="absolute inset-x-3 top-3 bottom-10 z-10 flex cursor-pointer flex-col justify-between rounded-[var(--radius-input)] p-3.5"
         >
           {/* Top back hinge seam detail */}
           <div className="flex flex-col gap-3">
@@ -282,9 +273,9 @@ export function BerniceCartBox({
           </div>
 
           <div className="my-auto flex flex-col gap-2 py-2">
-            <h3 className="line-clamp-3 text-[16px] font-medium leading-snug text-[var(--color-print)]">
+            <p className="line-clamp-3 text-[16px] font-medium leading-snug text-[var(--color-print)]">
               {item.title}
-            </h3>
+            </p>
             <span className="fig-mono text-sm font-medium text-[var(--color-ink-2)]">
               {formatPrice(item.priceAmount, item.currency)}
             </span>
@@ -297,7 +288,7 @@ export function BerniceCartBox({
               </span>
             ) : (
               <span className="text-xs text-[var(--color-muted)]">
-                Hover or tap to open
+                {item.storeName}
               </span>
             )}
           </div>
@@ -312,18 +303,17 @@ export function BerniceCartBox({
           </div>
         </motion.div>
 
-        {/* Subtle bottom carton lip */}
-        <div className="mt-2 flex items-center justify-between px-1">
-          <span className="text-xs font-medium text-[var(--color-muted)]">
-            {item.storeName}
-          </span>
-          <button
+        {/* Bottom carton lip */}
+        <div className="mt-2 flex items-center justify-between gap-2 px-1">
+          <StoreBadge storeId={item.storeId} storeName={item.storeName} />
+          <Button
             type="button"
-            onClick={() => setIsPinnedOpen((prev) => !prev)}
-            className="cursor-pointer text-xs font-medium text-[var(--color-ink-2)] underline-offset-4 hover:underline"
+            variant="ghost"
+            size="sm"
+            onClick={() => setIsClosed((prev) => !prev)}
           >
-            {isOpen ? "Close box" : "Open box"}
-          </button>
+            {isOpen ? "Close lid" : "Open box"}
+          </Button>
         </div>
       </motion.div>
     </motion.article>

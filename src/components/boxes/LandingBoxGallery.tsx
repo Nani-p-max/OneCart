@@ -19,37 +19,37 @@ const CURATED_FINDS: readonly CuratedFind[] = [
   {
     id: "linen-shirt",
     title: "Pure Linen Shirt",
-    oneLiner: "The shirt you almost forgot.",
+    oneLiner: "The shirt you almost forgot",
     storeName: "Zara",
-    price: "$68",
+    price: "₹2,799",
     variant: "shirt",
     tissueTint: "var(--color-tint-sky)",
   },
   {
     id: "desk-lamp",
     title: "Architect Desk Lamp",
-    oneLiner: "The lamp that finishes the room.",
+    oneLiner: "The lamp that finishes the room",
     storeName: "Amazon",
-    price: "$145",
+    price: "₹4,290",
     variant: "lamp",
     tissueTint: "var(--color-tint-apricot)",
   },
   {
     id: "nb-sneakers",
     title: "NB 574 Sneakers",
-    oneLiner: "The pair you will wear every day.",
+    oneLiner: "The pair you will wear every day",
     storeName: "Myntra",
-    price: "$95",
+    price: "₹6,499",
     variant: "sneaker",
     tissueTint: "var(--color-tint-coral)",
   },
   {
     id: "carryall-tote",
     title: "Canvas Carryall Tote",
-    oneLiner: "The carryall built for years.",
+    oneLiner: "The carryall built for years",
     storeName: "Shopify",
-    price: "$110",
-    variant: "overshirt",
+    price: "₹1,490",
+    variant: "tote",
     tissueTint: "var(--color-tint-sage)",
   },
 ];
@@ -114,8 +114,7 @@ function GalleryKeepsakeBox({
           className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-[var(--radius-input)] p-3"
           style={{
             backgroundColor: find.tissueTint,
-            boxShadow:
-              "inset 0 2px 10px oklch(var(--shade) / 0.14), inset 0 0 0 1px var(--color-rule)",
+            boxShadow: "var(--shadow-box-inset)",
             transformStyle: shouldReduceMotion ? undefined : "preserve-3d",
           }}
         >
@@ -162,13 +161,13 @@ function GalleryKeepsakeBox({
           animate={
             shouldReduceMotion
               ? {
-                  opacity: isOpen ? 0.08 : 1,
+                  opacity: isOpen ? 0 : 1,
                   y: isOpen ? -10 : 0,
                 }
               : {
-                  rotateX: isOpen ? -36 : 0,
-                  y: isOpen ? -14 : 0,
-                  opacity: isOpen ? 0.14 : 1,
+                  rotateX: isOpen ? -85 : 0,
+                  y: isOpen ? -18 : 0,
+                  opacity: isOpen ? 0 : 1,
                 }
           }
           transition={shouldReduceMotion ? { duration: 0 } : LID_SPRING}
@@ -207,7 +206,7 @@ function GalleryKeepsakeBox({
           </div>
 
           <span className="text-xs font-medium text-[var(--color-ink-2)]">
-            Hover or click to lift lid
+            {find.storeName}
           </span>
 
           {/* Coral ribbon pull-tab */}
@@ -238,42 +237,37 @@ export function LandingBoxGallery(): JSX.Element {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section
-      id="act-boxes"
-      aria-labelledby="act-boxes-heading"
-      className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-10 px-6 pt-24 pb-16 md:px-10"
-    >
-      <div className="flex max-w-[680px] flex-col items-center gap-4 text-center">
-        <h2
-          id="act-boxes-heading"
-          className="display-head text-3xl leading-[1.08] text-[var(--color-print)] sm:text-4xl md:text-5xl"
-        >
-          Everything you want, boxed like it matters.
-        </h2>
-      </div>
+    <div className="mx-auto w-full max-w-[1200px] px-6 pt-28 pb-16 sm:pt-32 md:px-10">
+      <div className="flex flex-col items-center gap-10 rounded-3xl border border-[var(--color-rule)] bg-[var(--color-paper)] p-8 shadow-[var(--cast-stock)] sm:p-12">
+        <div className="flex max-w-[680px] flex-col items-center gap-4 text-center">
+          <h2 className="display-head text-3xl leading-[1.08] text-[var(--color-print)] sm:text-4xl md:text-5xl">
+            Everything you want, boxed like it matters
+          </h2>
+        </div>
 
-      <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {CURATED_FINDS.map((find, index) => (
-          <GalleryKeepsakeBox
-            key={find.id}
-            find={find}
-            index={index}
-            shouldReduceMotion={shouldReduceMotion}
-          />
-        ))}
-      </div>
+        <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {CURATED_FINDS.map((find, index) => (
+            <GalleryKeepsakeBox
+              key={find.id}
+              find={find}
+              index={index}
+              shouldReduceMotion={shouldReduceMotion}
+            />
+          ))}
+        </div>
 
-      <div className="pt-2">
-        <LinkButton
-          href="/cart"
-          variant="cinema"
-          size="lg"
-          pill
-          rightIcon="arrow-up-right"
-        >
-          Open your full cart
-        </LinkButton>
+        <div className="pt-2">
+          <LinkButton
+            href="/cart"
+            variant="ink"
+            size="lg"
+            pill
+            rightIcon="arrow-up-right"
+          >
+            Open your full cart
+          </LinkButton>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

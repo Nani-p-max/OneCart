@@ -21,17 +21,17 @@ const ATMOSPHERE_STOPS: AtmosphereStop[] = [
   {
     t: 0.0,
     bg: new THREE.Color("#161210"), // Act 1: Warm obsidian void
-    fogDensity: 0.036,
+    fogDensity: 0.038,
     keyColor: new THREE.Color("#fff1df"),
-    keyIntensity: 2.35,
-    fillIntensity: 0.72,
-    rimIntensity: 1.45,
-    crownGlow: 0.85,
+    keyIntensity: 2.25,
+    fillIntensity: 0.7,
+    rimIntensity: 1.4,
+    crownGlow: 0.8,
   },
   {
     t: 0.25,
     bg: new THREE.Color("#33201e"), // Act 2: Twilight rose-terracotta
-    fogDensity: 0.03,
+    fogDensity: 0.032,
     keyColor: new THREE.Color("#ffd9c7"),
     keyIntensity: 2.15,
     fillIntensity: 0.95,
@@ -41,41 +41,41 @@ const ATMOSPHERE_STOPS: AtmosphereStop[] = [
   {
     t: 0.45,
     bg: new THREE.Color("#7a6b60"), // Act 3: Warm alabaster-stone
-    fogDensity: 0.024,
+    fogDensity: 0.026,
     keyColor: new THREE.Color("#fff6eb"),
-    keyIntensity: 2.55,
-    fillIntensity: 1.2,
+    keyIntensity: 2.45,
+    fillIntensity: 1.15,
     rimIntensity: 1.2,
     crownGlow: 0.25,
   },
   {
     t: 0.63,
-    bg: new THREE.Color("#52443b"), // Act 4: Warm atelier dusk backdrop
-    fogDensity: 0.032,
+    bg: new THREE.Color("#4a3d35"), // Act 4: Calm studio dusk/mist backdrop
+    fogDensity: 0.052,
     keyColor: new THREE.Color("#ffe8d6"),
-    keyIntensity: 1.95,
-    fillIntensity: 1.05,
-    rimIntensity: 1.1,
-    crownGlow: 0.4,
+    keyIntensity: 1.75,
+    fillIntensity: 1.0,
+    rimIntensity: 0.95,
+    crownGlow: 0.2,
   },
   {
     t: 0.8,
-    bg: new THREE.Color("#3a2618"), // Act 5: Golden dusk
-    fogDensity: 0.026,
+    bg: new THREE.Color("#322015"), // Act 5: Golden dusk
+    fogDensity: 0.028,
     keyColor: new THREE.Color("#ffd29d"),
-    keyIntensity: 2.65,
-    fillIntensity: 0.92,
-    rimIntensity: 1.85,
-    crownGlow: 1.75,
+    keyIntensity: 2.55,
+    fillIntensity: 0.88,
+    rimIntensity: 1.8,
+    crownGlow: 1.65,
   },
   {
     t: 1.0,
     bg: new THREE.Color("#14100f"), // Act 6: Obsidian finale
-    fogDensity: 0.04,
+    fogDensity: 0.042,
     keyColor: new THREE.Color("#ffebd9"),
-    keyIntensity: 2.4,
+    keyIntensity: 2.35,
     fillIntensity: 0.68,
-    rimIntensity: 1.6,
+    rimIntensity: 1.55,
     crownGlow: 0.2,
   },
 ];
@@ -91,7 +91,7 @@ export function createLightingRig(
   roomEnv.dispose();
 
   scene.environment = envRenderTarget.texture;
-  scene.environmentIntensity = 0.85;
+  scene.environmentIntensity = 0.82;
 
   const bgColor = ATMOSPHERE_STOPS[0].bg.clone();
   scene.background = bgColor;
@@ -99,7 +99,7 @@ export function createLightingRig(
   scene.fog = fog;
 
   // Warm key directional light
-  const keyLight = new THREE.DirectionalLight("#fff1df", 2.35);
+  const keyLight = new THREE.DirectionalLight("#fff1df", 2.25);
   keyLight.position.set(5.5, 8.5, 6.0);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
@@ -113,17 +113,17 @@ export function createLightingRig(
   scene.add(keyLight);
 
   // Cool sky fill hemisphere light
-  const fillLight = new THREE.HemisphereLight("#c9d9ee", "#2f241f", 0.72);
+  const fillLight = new THREE.HemisphereLight("#c9d9ee", "#2f241f", 0.7);
   scene.add(fillLight);
 
   // Subtle coral rim light
-  const rimLight = new THREE.DirectionalLight("#e66a50", 1.45);
+  const rimLight = new THREE.DirectionalLight("#e66a50", 1.4);
   rimLight.position.set(-5.0, 4.2, -6.5);
   scene.add(rimLight);
 
-  // Warm interior/crown accent light (follows Act 5/6 box or Act 1 pedestal)
-  const crownLight = new THREE.PointLight("#ffab73", 0.85, 10, 1.8);
-  crownLight.position.set(0.45, 0.9, 0.1);
+  // Warm interior/crown accent light
+  const crownLight = new THREE.PointLight("#ffab73", 0.8, 10, 1.8);
+  crownLight.position.set(0.68, 0.9, 0.1);
   scene.add(crownLight);
 
   const scratchBg = new THREE.Color();
@@ -179,7 +179,7 @@ export function createLightingRig(
 
       const boxCrownBlend = THREE.MathUtils.smoothstep(t, 0.35, 0.62);
       crownLight.position.set(
-        THREE.MathUtils.lerp(0.45, 0.0, boxCrownBlend),
+        THREE.MathUtils.lerp(0.68, 0.0, boxCrownBlend),
         THREE.MathUtils.lerp(0.95, 1.85, boxCrownBlend),
         THREE.MathUtils.lerp(0.15, -40.0, boxCrownBlend),
       );
