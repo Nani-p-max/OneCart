@@ -2,7 +2,14 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { Icon, type IconName, type IconSize } from "./Icon";
 
-export type ButtonVariant = "ink" | "coral" | "letterpress" | "soft" | "ghost";
+export type ButtonVariant =
+  | "ink"
+  | "coral"
+  | "letterpress"
+  | "soft"
+  | "ghost"
+  | "cinema"
+  | "cinema-ghost";
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 export interface SharedButtonProps {
@@ -45,6 +52,18 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-transparent text-[var(--color-ink)]",
     "hover:not-disabled:bg-[var(--color-paper-2)]",
     "active:not-disabled:scale-[0.985]",
+  ].join(" "),
+  cinema: [
+    "bg-[var(--color-cinema-ink)] text-[var(--color-cinema-void)]",
+    "shadow-[var(--cast-stock)]",
+    "hover:not-disabled:-translate-y-px hover:not-disabled:shadow-[var(--cast-stock-lift)]",
+    "active:not-disabled:translate-y-px active:not-disabled:scale-[0.985]",
+  ].join(" "),
+  "cinema-ghost": [
+    "bg-[var(--color-cinema-glass)] border border-[var(--color-cinema-line)] text-[var(--color-cinema-ink)]",
+    "backdrop-blur-md",
+    "hover:not-disabled:-translate-y-px",
+    "active:not-disabled:translate-y-px active:not-disabled:scale-[0.985]",
   ].join(" "),
 };
 

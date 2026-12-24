@@ -1,7 +1,9 @@
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Box,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -11,6 +13,7 @@ import {
   Download,
   ExternalLink,
   Footprints,
+  Gift,
   HelpCircle,
   Home,
   Laptop,
@@ -30,15 +33,19 @@ import {
   Sparkles,
   Star,
   Trash2,
+  Volume2,
+  VolumeX,
   Watch,
   X,
   type LucideIcon,
 } from "lucide-react";
 
 export type IconName =
+  | "arrow-down"
   | "arrow-left"
   | "arrow-right"
   | "arrow-up-right"
+  | "box"
   | "check"
   | "check-circle"
   | "chevron-left"
@@ -48,6 +55,7 @@ export type IconName =
   | "download"
   | "external-link"
   | "footprints"
+  | "gift"
   | "help"
   | "home"
   | "laptop"
@@ -67,6 +75,8 @@ export type IconName =
   | "sparkles"
   | "star"
   | "trash"
+  | "volume-2"
+  | "volume-x"
   | "watch"
   | "x";
 
@@ -81,9 +91,11 @@ const SIZE_MAP: Record<IconSize, number> = {
 };
 
 const ICON_MAP: Record<IconName, LucideIcon> = {
+  "arrow-down": ArrowDown,
   "arrow-left": ArrowLeft,
   "arrow-right": ArrowRight,
   "arrow-up-right": ArrowUpRight,
+  box: Box,
   check: Check,
   "check-circle": CheckCircle2,
   "chevron-left": ChevronLeft,
@@ -93,6 +105,7 @@ const ICON_MAP: Record<IconName, LucideIcon> = {
   download: Download,
   "external-link": ExternalLink,
   footprints: Footprints,
+  gift: Gift,
   help: HelpCircle,
   home: Home,
   laptop: Laptop,
@@ -112,6 +125,8 @@ const ICON_MAP: Record<IconName, LucideIcon> = {
   sparkles: Sparkles,
   star: Star,
   trash: Trash2,
+  "volume-2": Volume2,
+  "volume-x": VolumeX,
   watch: Watch,
   x: X,
 };

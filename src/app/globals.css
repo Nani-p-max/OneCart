@@ -1,5 +1,5 @@
-/* Hallmark · Coral · modern-minimal · onecart-pwa · 3d-landing */
-/* critique: airy sunlit daylight 3D WebGL landing and tactile coral cart workbench with unified UI primitives */
+/* Hallmark · Coral · atmospheric · onecart-pwa · cinema-3d */
+/* critique: continuous 6-act 3D WebGL atelier cinema with sculpted physical shopping objects and tactile Bernice hinged keepsake boxes */
 @import "tailwindcss";
 
 :root {
@@ -39,6 +39,17 @@
   --color-tint-coral: oklch(94.5% 0.034 25);
   --color-tint-sage: oklch(94.5% 0.024 148);
   --color-coral-btn: oklch(56% 0.165 29);
+  --color-cinema-void: oklch(14% 0.012 38);
+  --color-cinema-dusk: oklch(22% 0.024 32);
+  --color-cinema-card: oklch(16% 0.01 40);
+  --color-cinema-ink: oklch(97.5% 0.004 75);
+  --color-cinema-muted: oklch(76% 0.012 55);
+  --color-cinema-line: oklch(100% 0 0 / 0.18);
+  --color-cinema-glass: oklch(18% 0.012 40 / 0.52);
+  --color-box-kraft: oklch(95.8% 0.012 72);
+  --color-box-lid: oklch(98.5% 0.006 78);
+  --color-box-ribbon: oklch(56% 0.165 29);
+  --color-box-shadow: 0 24px 48px -18px oklch(var(--shade) / 0.34), 0 8px 16px -10px oklch(var(--shade) / 0.2);
   --shadow-pill-nav: 0 8px 28px -12px oklch(var(--shade) / 0.2), 0 0 0 1px oklch(var(--shade) / 0.08);
   --shadow-3d-deep: 0 32px 64px -24px oklch(var(--shade) / 0.36), 0 12px 24px -14px oklch(var(--shade) / 0.22);
   --shadow-3d-elevated: 0 20px 40px -16px oklch(var(--shade) / 0.28), 0 0 0 1px oklch(var(--shade) / 0.08);
@@ -233,6 +244,62 @@ body {
 
 .depth-frame-3d {
   box-shadow: var(--edge-card-thick), var(--shadow-3d-deep);
+}
+
+.cinema-grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+.bernice-box-shell {
+  background-color: var(--color-box-kraft);
+  background-image:
+    linear-gradient(125deg, var(--color-box-lid), transparent 52%),
+    var(--tex-cotton);
+  color: var(--color-print);
+  box-shadow: var(--edge-card-thick), var(--color-box-shadow);
+}
+
+.btn-cinema {
+  min-height: 42px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cinema-ink);
+  color: var(--color-cinema-void);
+  font-weight: 500;
+  transition:
+    transform var(--dur-short) var(--ease-out-quint),
+    box-shadow var(--dur-short) var(--ease-out-quint),
+    opacity var(--dur-short) var(--ease-out-quint);
+}
+
+.btn-cinema:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--cast-stock-lift);
+}
+
+.btn-cinema:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn-cinema-ghost {
+  min-height: 42px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cinema-glass);
+  color: var(--color-cinema-ink);
+  border: 1px solid var(--color-cinema-line);
+  font-weight: 500;
+  transition:
+    transform var(--dur-short) var(--ease-out-quint),
+    background-color var(--dur-short) var(--ease-out-quint),
+    opacity var(--dur-short) var(--ease-out-quint);
+}
+
+.btn-cinema-ghost:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-cinema-ghost:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
 }
 
 .press-groove {

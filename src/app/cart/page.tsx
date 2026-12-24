@@ -378,7 +378,7 @@ export default function CartPage() {
         {/* Saved Items Grid */}
         <section className="mt-6">
           {allItems === undefined ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3 xl:grid-cols-4">
               {[0, 1, 2, 3].map((n) => (
                 <div
                   key={n}
@@ -416,7 +416,7 @@ export default function CartPage() {
               )}
             </Surface>
           ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3 xl:grid-cols-4">
               {filteredItems.map((item, idx) => (
                 <ProductCard3D
                   key={item.id}

@@ -1,107 +1,68 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
-import { useState } from "react";
-import { ClosingFooter3D } from "@/components/landing/ClosingFooter3D";
-import { HeroScene3D } from "@/components/landing/HeroScene3D";
-import { LiveShowcase3D } from "@/components/landing/LiveShowcase3D";
-import { PwaFeature3D } from "@/components/landing/PwaFeature3D";
-import { ScrollChoreography3D } from "@/components/landing/ScrollChoreography3D";
+import { useLiveQuery } from "dexie-react-hooks";
 import {
-  Button,
-  Dialog,
-  LinkButton,
-  Navbar,
-  Pill,
-  Surface,
-} from "@/components/ui";
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "framer-motion";
+import { useRef, useState } from "react";
+import { CinemaCanvas3D } from "@/components/cinema/CinemaCanvas3D";
+import { CinemaHeader } from "@/components/cinema/CinemaHeader";
+import { CinemaOverlay } from "@/components/cinema/CinemaOverlay";
+import { ScrollTrack } from "@/components/cinema/ScrollTrack";
+import { Dialog, Surface } from "@/components/ui";
+import { db } from "@/lib/db";
 
 export default function LandingPage() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const reducedMotion = Boolean(shouldReduceMotion);
+
+  const [activeAct, setActiveAct] = useState(1);
   const [showShareHelp, setShowShareHelp] = useState(false);
 
-  const scrollToShowcase = () => {
-    const el = document.getElementById("showcase");
-    if (!el) return;
-    el.scrollIntoView({
-      behavior: shouldReduceMotion ? "auto" : "smooth",
-      block: "start",
-    });
-  };
+  const itemCount = useLiveQuery(
+    () => db.items.filter((i) => i.status !== "dropped").count(),
+    [],
+    0
+  );
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const act = Math.min(6, Math.max(1, Math.floor(latest * 6) + 1));
+    setActiveAct((prev) => (prev === act ? prev : act));
+  });
 
   return (
-    <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
-      {/* Section 1: Full-Bleed Airy 3D Hero */}
-      <section id="hero" className="hero-atmosphere">
-        <Navbar
-          activeRoute="landing"
-          onOpenShareHelp={() => setShowShareHelp(true)}
-          primaryLabel="Open Cart"
-          primaryHref="/cart"
-        />
+    <div
+      ref={containerRef}
+      suppressHydrationWarning
+      className="relative min-h-screen bg-[var(--color-cinema-void)] text-[var(--color-cinema-ink)]"
+    >
+      <CinemaHeader
+        activeAct={activeAct}
+        itemCount={itemCount ?? 0}
+        onOpenShareHelp={() => setShowShareHelp(true)}
+      />
 
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-8 px-4 pb-10 pt-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:pb-12 lg:pt-6">
-          <div className="min-w-0 space-y-6 lg:col-span-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <Pill variant="cotton" icon="layers">
-                Every online store
-              </Pill>
-              <Pill variant="cotton" icon="shield-check">
-                Local-first cart
-              </Pill>
-            </div>
+      <CinemaCanvas3D
+        progress={scrollYProgress}
+        activeAct={activeAct}
+        reducedMotion={reducedMotion}
+      />
 
-            <div className="space-y-3.5">
-              <h1 className="display-head text-4xl leading-[1.03] tracking-[-0.035em] text-[var(--color-ink)] sm:text-5xl lg:text-[54px]">
-                Drop a link
-                <br />
-                Your cart starts here
-              </h1>
-              <p className="max-w-md text-[15px] leading-relaxed text-[var(--color-ink-2)]">
-                Save products from Amazon, Myntra, Flipkart, and Zara in one
-                tactile 3D stack.
-              </p>
-            </div>
+      <CinemaOverlay
+        progress={scrollYProgress}
+        activeAct={activeAct}
+        onOpenShareHelp={() => setShowShareHelp(true)}
+      />
 
-            <div className="flex flex-wrap items-center gap-3">
-              <LinkButton
-                href="/cart"
-                variant="ink"
-                size="lg"
-                pill
-                rightIcon="arrow-up-right"
-              >
-                Open OneCart
-              </LinkButton>
-              <Button
-                type="button"
-                variant="soft"
-                size="lg"
-                pill
-                onClick={scrollToShowcase}
-              >
-                Explore 3D
-              </Button>
-            </div>
-          </div>
-
-          <div className="min-w-0 lg:col-span-7">
-            <HeroScene3D onExploreStage={scrollToShowcase} />
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: Scroll-Linked 3D Choreography */}
-      <ScrollChoreography3D />
-
-      {/* Section 3: Interactive 3D Card Showcase */}
-      <LiveShowcase3D />
-
-      {/* Section 4: Interactive 3D PWA Share Receiver */}
-      <PwaFeature3D onOpenShareHelp={() => setShowShareHelp(true)} />
-
-      {/* Section 5: Scroll-Triggered Rising Tray CTA + Oversized Wordmark Footer */}
-      <ClosingFooter3D onOpenShareHelp={() => setShowShareHelp(true)} />
+      <ScrollTrack progress={scrollYProgress} activeAct={activeAct} />
 
       <Dialog
         open={showShareHelp}

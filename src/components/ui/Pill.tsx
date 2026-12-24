@@ -1,7 +1,13 @@
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 
-export type PillVariant = "cotton" | "ink" | "coral" | "muted" | "outline";
+export type PillVariant =
+  | "cotton"
+  | "ink"
+  | "coral"
+  | "muted"
+  | "outline"
+  | "cinema";
 export type PillSize = "sm" | "md";
 
 export interface PillProps {
@@ -21,6 +27,8 @@ const VARIANT_CLASSES: Record<PillVariant, string> = {
   muted: "bg-[var(--color-paper-2)] text-[var(--color-muted)]",
   outline:
     "bg-transparent text-[var(--color-ink-2)] border border-[var(--color-rule-2)]",
+  cinema:
+    "bg-[var(--color-cinema-glass)] border border-[var(--color-cinema-line)] text-[var(--color-cinema-ink)] backdrop-blur-md",
 };
 
 const SIZE_CLASSES: Record<PillSize, string> = {
