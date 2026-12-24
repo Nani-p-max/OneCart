@@ -17,6 +17,7 @@ import { CartStage3D } from "@/components/CartStage3D";
 import { GrooveTabs } from "@/components/GrooveTabs";
 import { ItemDetailSheet } from "@/components/ItemDetailSheet";
 import { MotionRibbon3D } from "@/components/MotionRibbon3D";
+import { OneCartMark } from "@/components/OneCartLogo";
 import { ProductCard3D } from "@/components/ProductCard3D";
 import { usePwaInstall } from "@/components/PwaRegistrar";
 import { QuickAddBar } from "@/components/QuickAddBar";
@@ -208,40 +209,7 @@ export default function HomePage() {
             href="#hero"
             className="inline-flex items-center gap-2.5 rounded-full py-1 pr-2 text-[var(--color-ink)]"
           >
-            <svg
-              width="26"
-              height="26"
-              viewBox="0 0 64 64"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0"
-            >
-              <rect width="64" height="64" rx="14" fill="var(--color-board)" />
-              <rect
-                x="18"
-                y="14"
-                width="28"
-                height="8"
-                rx="2"
-                fill="var(--color-paper-3)"
-              />
-              <rect
-                x="14"
-                y="20"
-                width="36"
-                height="28"
-                rx="4"
-                fill="var(--color-cotton)"
-              />
-              <rect
-                x="24"
-                y="28"
-                width="16"
-                height="10"
-                rx="2"
-                fill="var(--color-accent-2)"
-              />
-            </svg>
+            <OneCartMark className="h-7 w-7 shrink-0 text-[var(--color-ink)]" />
             <span className="text-[17px] font-semibold tracking-tight text-[var(--color-ink)]">
               OneCart
             </span>
