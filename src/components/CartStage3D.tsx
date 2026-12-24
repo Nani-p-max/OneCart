@@ -25,7 +25,6 @@ import { formatPrice } from "@/lib/format";
 import type { CartItem, StoreId } from "@/lib/types";
 import { HairlineStageGrid, type OrbitAnchor } from "./HairlineStageGrid";
 import { ProductThumbnail } from "./ProductThumbnail";
-import { ShowcaseCardArt, type ShowcaseVariant } from "./ShowcaseCardArt";
 import { StoreBadge } from "./StoreBadge";
 
 export type StageFormation = "stack" | "fan" | "orbit";
@@ -43,41 +42,41 @@ interface ShowcaseEntry {
   storeName: string;
   title: string;
   priceAmount: number;
-  variant: ShowcaseVariant;
+  image: string;
 }
 
 const SHOWCASE_CARDS: ShowcaseEntry[] = [
   {
-    id: "showcase-myntra-shirt",
+    id: "showcase-myntra-sneaker",
     storeId: "myntra",
     storeName: "Myntra",
-    title: "Pure Linen Shirt",
-    priceAmount: 2799,
-    variant: "shirt",
+    title: "Runner Low Suede",
+    priceAmount: 6499,
+    image: "/products/sneaker.jpg",
   },
   {
-    id: "showcase-amazon-lamp",
+    id: "showcase-amazon-watch",
     storeId: "amazon",
     storeName: "Amazon",
-    title: "Task Lamp",
-    priceAmount: 4290,
-    variant: "lamp",
+    title: "Steel Chronograph",
+    priceAmount: 14990,
+    image: "/products/watch.jpg",
   },
   {
-    id: "showcase-flipkart-nb574",
-    storeId: "flipkart",
-    storeName: "Flipkart",
-    title: "NB 574",
-    priceAmount: 6499,
-    variant: "sneaker",
-  },
-  {
-    id: "showcase-zara-overshirt",
+    id: "showcase-zara-sunglasses",
     storeId: "zara",
     storeName: "Zara",
-    title: "Twill Overshirt",
+    title: "Acetate Sun Frames",
     priceAmount: 3590,
-    variant: "overshirt",
+    image: "/products/sunglasses.jpg",
+  },
+  {
+    id: "showcase-flipkart-chair",
+    storeId: "flipkart",
+    storeName: "Flipkart",
+    title: "Velvet Accent Chair",
+    priceAmount: 18490,
+    image: "/products/chair.jpg",
   },
 ];
 
@@ -471,10 +470,14 @@ export function CartStage3D({
                   )}
 
                   {showcaseEntry ? (
-                    <ShowcaseCardArt
-                      variant={showcaseEntry.variant}
-                      className="h-[164px] w-full shrink-0 sm:h-[172px]"
-                    />
+                    <div className="h-[164px] w-full shrink-0 overflow-hidden rounded-[var(--radius-input)] bg-[var(--color-paper-2)] sm:h-[172px]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={showcaseEntry.image}
+                        alt={showcaseEntry.title}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
                   ) : (
                     <ProductThumbnail
                       imageUrl={realItem!.imageUrl}

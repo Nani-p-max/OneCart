@@ -28,7 +28,7 @@ const VARIANT_CLASSES: Record<PillVariant, string> = {
   outline:
     "bg-transparent text-[var(--color-ink-2)] border border-[var(--color-rule-2)]",
   cinema:
-    "bg-[var(--color-cinema-glass)] border border-[var(--color-cinema-line)] text-[var(--color-cinema-ink)] backdrop-blur-md",
+    "bg-[var(--color-cinema-glass)] border border-[var(--color-cinema-line)] text-[var(--color-cinema-ink)]",
 };
 
 const SIZE_CLASSES: Record<PillSize, string> = {

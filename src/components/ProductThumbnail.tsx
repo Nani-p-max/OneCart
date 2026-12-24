@@ -60,18 +60,25 @@ export function ProductThumbnail({
     setMode("direct");
   }, [imageUrl]);
 
-  const hasValidUrl = Boolean(imageUrl && isSafeHttpUrl(imageUrl));
+  const isLocalRender = Boolean(
+    imageUrl && /^\/products\/[a-z0-9-]+\.(jpg|png|webp)$/i.test(imageUrl)
+  );
+  const hasValidUrl = Boolean(
+    imageUrl && (isLocalRender || isSafeHttpUrl(imageUrl))
+  );
   const borderClass = borderless ? "" : "border border-[var(--color-rule)]";
   const fitClass = fit === "contain" ? "object-contain p-2" : "object-cover";
 
   if (hasValidUrl && mode !== "fallback" && imageUrl) {
     const src =
-      mode === "direct"
+      isLocalRender || mode === "direct"
         ? imageUrl
         : `/api/image?url=${encodeURIComponent(imageUrl)}`;
 
     const advanceMode = () =>
-      setMode((curr) => (curr === "direct" ? "proxy" : "fallback"));
+      setMode((curr) =>
+        isLocalRender || curr === "proxy" ? "fallback" : "proxy"
+      );
 
     return (
       <div

@@ -1,24 +1,57 @@
 "use client";
 
-import type { JSX } from "react";
+import { useEffect, useState, type JSX } from "react";
 import { usePwaInstall } from "@/components/PwaRegistrar";
 import { Button, Icon, LinkButton, Wordmark } from "@/components/ui";
 
 export interface CinemaHeaderProps {
-  activeAct: number;
   itemCount: number;
   onOpenShareHelp: () => void;
 }
 
 export function CinemaHeader({
-  activeAct,
   itemCount,
   onOpenShareHelp,
 }: CinemaHeaderProps): JSX.Element {
   const { canInstall, promptInstall } = usePwaInstall();
-  const isLightAct = activeAct === 4;
+  const [isLightSection, setIsLightSection] = useState(false);
 
-  const textLinkClass = isLightAct
+  useEffect(() => {
+    let rafId = 0;
+
+    const checkTheme = () => {
+      rafId = 0;
+      const probeY = window.innerHeight * 0.06;
+      const themedSections =
+        document.querySelectorAll<HTMLElement>("[data-theme]");
+      let nextIsLight = false;
+      for (const el of themedSections) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          nextIsLight = el.dataset.theme === "light";
+          break;
+        }
+      }
+      setIsLightSection((prev) => (prev === nextIsLight ? prev : nextIsLight));
+    };
+
+    const onScroll = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(checkTheme);
+    };
+
+    checkTheme();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const textLinkClass = isLightSection
     ? "text-[var(--color-ink)] hover:bg-[var(--color-paper-2)]"
     : "text-[var(--color-cinema-ink)] hover:bg-[var(--color-cinema-glass)]";
 
@@ -29,7 +62,7 @@ export function CinemaHeader({
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
           <LinkButton
             href="/cart"
-            variant={isLightAct ? "ink" : "cinema"}
+            variant={isLightSection ? "ink" : "cinema"}
             size="sm"
             pill
           >
@@ -46,11 +79,11 @@ export function CinemaHeader({
           <span className="hidden md:inline-flex">
             <Button
               type="button"
-              variant={isLightAct ? "ghost" : "cinema-ghost"}
+              variant={isLightSection ? "ghost" : "cinema-ghost"}
               size="sm"
               pill
               onClick={onOpenShareHelp}
-              className={isLightAct ? textLinkClass : undefined}
+              className={isLightSection ? textLinkClass : undefined}
             >
               How to share
             </Button>
@@ -66,7 +99,9 @@ export function CinemaHeader({
           <Wordmark
             size="md"
             className={
-              isLightAct ? undefined : "[&>span]:text-[var(--color-cinema-ink)]"
+              isLightSection
+                ? undefined
+                : "[&>span]:text-[var(--color-cinema-ink)]"
             }
           />
         </a>
@@ -76,7 +111,7 @@ export function CinemaHeader({
           {canInstall && (
             <Button
               type="button"
-              variant={isLightAct ? "soft" : "cinema-ghost"}
+              variant={isLightSection ? "soft" : "cinema-ghost"}
               size="sm"
               pill
               leftIcon="download"
@@ -88,7 +123,7 @@ export function CinemaHeader({
 
           <LinkButton
             href="/cart"
-            variant={isLightAct ? "ink" : "cinema"}
+            variant={isLightSection ? "ink" : "cinema"}
             size="icon"
             pill
             aria-label={`Open cart (${itemCount} saved items)`}

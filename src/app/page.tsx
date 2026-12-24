@@ -1,25 +1,26 @@
 "use client";
 
 import { useLiveQuery } from "dexie-react-hooks";
-import {
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-} from "framer-motion";
-import { useRef, useState } from "react";
-import { CinemaCanvas3D } from "@/components/cinema/CinemaCanvas3D";
+import { useReducedMotion } from "framer-motion";
+import { useCallback, useState } from "react";
 import { CinemaHeader } from "@/components/cinema/CinemaHeader";
-import { CinemaOverlay } from "@/components/cinema/CinemaOverlay";
-import { ScrollTrack } from "@/components/cinema/ScrollTrack";
+import { CinemaSections } from "@/components/cinema/CinemaSections";
+import type { PbrProductKey } from "@/components/cinema/glbLoader";
+import { RealPbrStage } from "@/components/cinema/RealPbrStage";
 import { Dialog, Surface } from "@/components/ui";
 import { db } from "@/lib/db";
 
+const DEFAULT_SNEAKER_VARIANTS = ["Midnight", "Beach", "Street"];
+
 export default function LandingPage() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const reducedMotion = Boolean(shouldReduceMotion);
 
-  const [activeAct, setActiveAct] = useState(1);
+  const [sneakerVariant, setSneakerVariant] = useState<string>("Midnight");
+  const [sneakerVariants, setSneakerVariants] = useState<string[]>(
+    DEFAULT_SNEAKER_VARIANTS
+  );
+  const [finaleProduct, setFinaleProduct] = useState<PbrProductKey>("sneaker");
   const [showShareHelp, setShowShareHelp] = useState(false);
 
   const itemCount = useLiveQuery(
@@ -28,41 +29,39 @@ export default function LandingPage() {
     0
   );
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const act = Math.min(6, Math.max(1, Math.floor(latest * 6) + 1));
-    setActiveAct((prev) => (prev === act ? prev : act));
-  });
+  const handleVariantsLoaded = useCallback((variants: string[]) => {
+    if (variants.length === 0) return;
+    setSneakerVariants(variants);
+    setSneakerVariant((curr) =>
+      variants.includes(curr) ? curr : variants[0]
+    );
+  }, []);
 
   return (
     <div
-      ref={containerRef}
       suppressHydrationWarning
-      className="relative min-h-screen bg-[var(--color-cinema-void)] text-[var(--color-cinema-ink)]"
+      className="relative min-h-screen bg-[var(--color-chapter-dark)] text-[var(--color-cinema-ink)]"
     >
       <CinemaHeader
-        activeAct={activeAct}
         itemCount={itemCount ?? 0}
         onOpenShareHelp={() => setShowShareHelp(true)}
       />
 
-      <CinemaCanvas3D
-        progress={scrollYProgress}
-        activeAct={activeAct}
+      <RealPbrStage
+        sneakerVariant={sneakerVariant}
+        finaleProduct={finaleProduct}
         reducedMotion={reducedMotion}
+        onVariantsLoaded={handleVariantsLoaded}
       />
 
-      <CinemaOverlay
-        progress={scrollYProgress}
-        activeAct={activeAct}
+      <CinemaSections
+        sneakerVariant={sneakerVariant}
+        sneakerVariants={sneakerVariants}
+        onSelectSneakerVariant={setSneakerVariant}
+        finaleProduct={finaleProduct}
+        onSelectFinaleProduct={setFinaleProduct}
         onOpenShareHelp={() => setShowShareHelp(true)}
       />
-
-      <ScrollTrack progress={scrollYProgress} activeAct={activeAct} />
 
       <Dialog
         open={showShareHelp}

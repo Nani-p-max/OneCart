@@ -61,7 +61,6 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   ].join(" "),
   "cinema-ghost": [
     "bg-[var(--color-cinema-glass)] border border-[var(--color-cinema-line)] text-[var(--color-cinema-ink)]",
-    "backdrop-blur-md",
     "hover:not-disabled:-translate-y-px",
     "active:not-disabled:translate-y-px active:not-disabled:scale-[0.985]",
   ].join(" "),

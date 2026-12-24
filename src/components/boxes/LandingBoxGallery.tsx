@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { type JSX, useState } from "react";
 import { LinkButton, Pill } from "@/components/ui";
-import { ShowcaseCardArt, type ShowcaseVariant } from "@/components/ShowcaseCardArt";
 
 interface CuratedFind {
   id: string;
@@ -11,50 +10,50 @@ interface CuratedFind {
   oneLiner: string;
   storeName: string;
   price: string;
-  variant: ShowcaseVariant;
+  image: string;
   tissueTint: string;
 }
 
 const CURATED_FINDS: readonly CuratedFind[] = [
   {
-    id: "linen-shirt",
-    title: "Pure Linen Shirt",
-    oneLiner: "The shirt you almost forgot",
-    storeName: "Zara",
-    price: "₹2,799",
-    variant: "shirt",
-    tissueTint: "var(--color-tint-sky)",
-  },
-  {
-    id: "desk-lamp",
-    title: "Architect Desk Lamp",
-    oneLiner: "The lamp that finishes the room",
-    storeName: "Amazon",
-    price: "₹4,290",
-    variant: "lamp",
-    tissueTint: "var(--color-tint-apricot)",
-  },
-  {
-    id: "nb-sneakers",
-    title: "NB 574 Sneakers",
+    id: "runner-low-suede",
+    title: "Runner Low Suede",
     oneLiner: "The pair you will wear every day",
     storeName: "Myntra",
     price: "₹6,499",
-    variant: "sneaker",
+    image: "/products/sneaker.jpg",
     tissueTint: "var(--color-tint-coral)",
   },
   {
-    id: "carryall-tote",
-    title: "Canvas Carryall Tote",
-    oneLiner: "The carryall built for years",
-    storeName: "Shopify",
-    price: "₹1,490",
-    variant: "tote",
+    id: "steel-chronograph",
+    title: "Steel Chronograph",
+    oneLiner: "The piece that finishes the wrist",
+    storeName: "Amazon",
+    price: "₹14,990",
+    image: "/products/watch.jpg",
+    tissueTint: "var(--color-tint-apricot)",
+  },
+  {
+    id: "acetate-sun-frames",
+    title: "Acetate Sun Frames",
+    oneLiner: "The pair you reach for every morning",
+    storeName: "Zara",
+    price: "₹3,590",
+    image: "/products/sunglasses.jpg",
+    tissueTint: "var(--color-tint-sky)",
+  },
+  {
+    id: "velvet-accent-chair",
+    title: "Velvet Accent Chair",
+    oneLiner: "The seat that makes the room",
+    storeName: "Flipkart",
+    price: "₹18,490",
+    image: "/products/chair.jpg",
     tissueTint: "var(--color-tint-sage)",
   },
 ];
 
-const LID_SPRING = { stiffness: 260, damping: 25 } as const;
+const LID_SPRING = { stiffness: 300, damping: 28 } as const;
 
 function GalleryKeepsakeBox({
   find,
@@ -73,15 +72,15 @@ function GalleryKeepsakeBox({
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={
         shouldReduceMotion
           ? { duration: 0 }
           : {
-              duration: 0.36,
-              delay: index * 0.06,
+              duration: 0.32,
+              delay: index * 0.05,
               ease: [0.22, 1, 0.36, 1],
             }
       }
@@ -123,7 +122,7 @@ function GalleryKeepsakeBox({
               shouldReduceMotion
                 ? { opacity: 1 }
                 : {
-                    z: isOpen ? 26 : 4,
+                    z: isOpen ? 24 : 4,
                     y: isOpen ? -2 : 0,
                     scale: isOpen ? 1.02 : 1,
                   }
@@ -135,9 +134,11 @@ function GalleryKeepsakeBox({
             }}
             className="relative flex flex-1 flex-col justify-between gap-3"
           >
-            <ShowcaseCardArt
-              variant={find.variant}
-              className="aspect-[4/3] w-full shadow-[var(--cast-stock)]"
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={find.image}
+              alt={find.title}
+              className="aspect-[4/3] w-full rounded-[var(--radius-input)] object-cover shadow-[var(--cast-stock)]"
             />
 
             <div className="flex flex-col gap-1.5 rounded-[var(--radius-input)] bg-[var(--color-cotton)] px-3 py-2.5 shadow-[var(--edge-stock),var(--cast-stock)]">
